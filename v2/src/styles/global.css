@@ -1,0 +1,174 @@
+/*
+ * tolmachov.dev v2 — light design (2026-12-08), from the mockup
+ * https://claude.ai/artifact/BotBKBg9PnhVgSRtigvYUr
+ * Onest (headings and text, Latin + Cyrillic) · JetBrains Mono (labels) · one accent #D23C04.
+ */
+@import "tailwindcss";
+@import "@fontsource/onest/400.css";
+@import "@fontsource/onest/500.css";
+@import "@fontsource/onest/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@theme {
+  --color-bg: #f4f4f2;      /* page */
+  --color-ink: #0e0e0e;     /* headings, dark cards, buttons */
+  --color-ink-2: #2a2a28;   /* lead text */
+  --color-ink-3: #3a3a37;   /* body text */
+  --color-muted: #52524e;   /* secondary text (≥ 7:1 on bg) */
+  --color-muted-2: #6b6b66; /* labels (≥ 4.5:1 on bg) */
+  --color-line: #e2e2de;    /* card borders */
+  --color-line-2: #dadad5;  /* row dividers */
+  --color-accent: #d23c04;  /* one accent: dots, numbers, primary CTA */
+  --color-accent-soft: #fbe3d8;
+  --color-accent-ink: #8a2a00;
+  --color-blue-soft: #e3e8ff;  /* Synaply / product */
+  --color-blue-ink: #2e3150;
+  --color-blue-ink-2: #3a3f66;
+  --color-green: #1f9d55;      /* "available" dot */
+  --color-green-soft: #ddf2e5;
+  --color-yellow-soft: #fff1c2;
+  --color-dark-1: #c9c9c4;     /* text on dark cards */
+  --color-dark-2: #a6a6a0;     /* labels on dark cards */
+  --color-dark-line: #3a3a37;
+
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-sans: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html { background: var(--color-bg); color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  em { font-style: italic; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-accent); color: #fff; }
+}
+
+@layer components {
+  .wrap { max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+
+  /* Typography */
+  .display {
+    margin: 0; font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(56px, 8vw, 120px); line-height: 0.95; letter-spacing: -0.035em;
+  }
+  .h2 {
+    margin: 0; font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(36px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.035em;
+  }
+  .h2-sm { margin: 0; font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted-2); }
+  .meta { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; color: var(--color-muted-2); } /* dates, years, captions */
+  .on-dark .eyebrow, .on-dark .meta { color: var(--color-dark-2); }
+  .metric { font-family: var(--font-display); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--color-accent); } /* big numbers: always accent */
+  .mono { font-family: var(--font-mono); }
+  .lead { margin: 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; color: var(--color-ink-2); }
+  .trim { text-box: trim-both cap alphabetic; }
+  .trim-top { text-box: trim-start cap alphabetic; } /* first heading under PageHead */
+  .dot { color: var(--color-accent); } /* headings: only the final dot is accent (exception: the slogan on /story) */
+
+  /* Section head with a rule below */
+  .sec-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding-bottom: 20px; border-bottom: 1.5px solid var(--color-ink);
+  }
+  .sec-head .note { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted-2); }
+  .sec { margin-top: clamp(72px, 9vw, 120px); }
+
+  /* Buttons and links */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px;
+    border-radius: 999px; font-weight: 600; font-size: 16px; transition: background-color .15s, color .15s, transform .2s;
+  }
+  .btn-accent { background: var(--color-accent); color: #fff; }
+  .btn-accent:hover { background: #b03203; }
+  .btn-dark { background: var(--color-ink); color: #fff; min-height: 48px; padding: 0 22px; }
+  .btn-dark:hover { background: #2a2a28; }
+  .btn-outline { border: 1.5px solid var(--color-ink); }
+  .btn-outline:hover { background: var(--color-ink); color: #fff; }
+  .btn-sm { min-height: 48px; padding: 0 22px; font-size: 15px; }
+  .link-u { font-weight: 600; font-size: 16px; border-bottom: 1.5px solid var(--color-ink); padding-bottom: 2px; }
+  .link-u:hover { color: var(--color-accent); border-color: var(--color-accent); }
+
+  /* Chips */
+  .chip { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--color-line); font-size: 14px; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { padding: 5px 10px; border-radius: 999px; background: rgba(14, 14, 14, 0.07); font-family: var(--font-mono); font-size: 11px; line-height: 1.3; }
+  .on-dark .tag { background: rgba(255, 255, 255, 0.14); }
+  .on-accent .tag { background: rgba(14, 14, 14, 0.22); } /* white 11px text needs ≥ 4.5:1 on the accent card */
+
+  /* Cards */
+  .card { border-radius: 28px; }
+  .card-white { background: #fff; border: 1px solid var(--color-line); }
+  .card-dark { background: var(--color-ink) url("../assets/grain.png") 0 0 / 128px; color: #fff; } /* faint film grain */
+
+  /* One soft film grade for all photos: calmer colour, a little contrast, warm highlights (multiply), grain.
+     Not for posters, video stills, the Synaply screen and logos. */
+  .photo { position: relative; display: block; overflow: hidden; isolation: isolate; }
+  .photo img { filter: saturate(.82) contrast(1.06); }
+  .photo::before, .photo::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+  .photo::before { background: #fff7ec; mix-blend-mode: multiply; } /* chosen between #fff4e4 (too yellow) and #fffaf3 */
+  .photo::after { background: url("../assets/grain.png") 0 0 / 128px, url("../assets/grain.png") 0 0 / 128px; opacity: .75; } /* grain ×1.5 of the dark cards; .5 = ×1, the first version */
+
+  .photo-cool img { filter: saturate(.78) contrast(1.06); } /* hero portrait: the file itself is warm */
+  .photo-cool::before { background: #f9f6f2; } /* between #fff4e4 and #f3f8ff */
+
+  /* Header */
+  .nav-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; }
+  .nav-pill:hover, .nav-pill[aria-current="page"] { background: var(--color-ink); color: #fff; }
+
+  /* Profiles in the dark footer */
+  .pill-dark { color: #fff; padding: 11px 18px; border: 1px solid var(--color-dark-line); border-radius: 999px; font-size: 15px; }
+  .pill-dark:hover { background: #fff; color: var(--color-ink); }
+
+  /* Hover: only what can be clicked moves */
+  a.card, .lift, .pill-dark { transition: transform .2s, background-color .15s, color .15s; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a.card:hover, .lift:hover { transform: translateY(-3px); }
+    .btn:hover, .pill-dark:hover { transform: translateY(-2px); }
+  }
+
+  /* Posters drift a few px inside their frame on scroll (CSS only; still where unsupported).
+     overflow: clip, not hidden: a hidden frame would become the scroller that view() follows. */
+  .frame { display: block; overflow: clip; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .drift { scale: 1.04; animation: drift linear both; animation-timeline: view(); }
+    }
+  }
+
+  /* Reveal on scroll with Motion.astro */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .motion [data-rv]:not(.in) { opacity: 0; }
+    .motion [data-rv].in:not(.past) { animation: rise .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) backwards; }
+  }
+}
+
+@keyframes pulse-dot { from { opacity: .45; scale: 1; } 70%, to { opacity: 0; scale: 2.6; } } /* "now" dots: /work stages, /story route */
+@keyframes drift { from { translate: 0 -1.9%; } to { translate: 0 1.9%; } }
+@keyframes rise { from { opacity: 0; translate: 0 14px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .lift, .btn, .pill-dark { transition: none !important; }
+}
+
+/* Page to page: cross-fade, the header stays in place (browsers without support just open the page) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .28s; }
+}
+
+@media (max-width: 720px) {
+  .brand-name, .nav-cta { display: none; }
+}

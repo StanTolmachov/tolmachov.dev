@@ -1,0 +1,52 @@
+---
+// Scroll motion: reveal ([data-rv]), counters ([data-count]) and the Gantt draw ([data-draw]). CSS: global.css, Gantt.astro.
+// Inline in <head> on purpose: the class that hides blocks and the code that shows them live or fail together.
+// No JS, reduced motion or no IntersectionObserver: nothing is hidden, numbers are final in the HTML.
+---
+<script is:inline>
+  (() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.documentElement;
+    root.classList.add('motion');
+
+    // "~$60K": only the digits run from 0, the rest of the text stays. Width is held so nothing around it moves.
+    const count = (el, delay) => {
+      const final = el.textContent, m = final.match(/\d+/);
+      if (!m) return;
+      const set = (n) => { el.textContent = final.replace(m[0], n); };
+      el.style.minWidth = `${el.offsetWidth}px`;
+      const t0 = performance.now() + delay, ms = 1200;
+      set(0);
+      const tick = (t) => {
+        const p = Math.min(Math.max((t - t0) / ms, 0), 1);
+        set(Math.round(m[0] * (1 - (1 - p) ** 3)));
+        if (p < 1) return requestAnimationFrame(tick);
+        el.textContent = final;
+        el.style.minWidth = '';
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      const items = document.querySelectorAll('[data-rv], [data-draw]');
+      const io = new IntersectionObserver((entries) => {
+        let n = 0; // blocks that appear together go one after another
+        for (const { target: el, isIntersecting, intersectionRatio, intersectionRect, boundingClientRect } of entries) {
+          if (!isIntersecting) {
+            if (boundingClientRect.bottom < 0) { el.classList.add('in', 'past'); io.unobserve(el); } // already scrolled past
+            continue;
+          }
+          // Charts and routes wait until a good part of them is on screen
+          if (el.dataset.draw === 'chart' && intersectionRatio < 0.4 && intersectionRect.height < innerHeight * 0.5) continue;
+          io.unobserve(el);
+          const delay = el.hasAttribute('data-rv') ? Math.min(n++ * 80, 480) : 0;
+          el.style.setProperty('--d', `${delay}ms`);
+          el.classList.add('in');
+          for (const c of el.querySelectorAll('[data-count]')) if (c.closest('[data-rv]') === el) count(c, delay + 100);
+        }
+      }, { rootMargin: '0px 0px -8% 0px', threshold: [0, 0.1, 0.2, 0.3, 0.4] });
+      items.forEach((el) => io.observe(el));
+    };
+    document.addEventListener('DOMContentLoaded', () => { try { start(); } catch { root.classList.remove('motion'); } });
+  })();
+</script>

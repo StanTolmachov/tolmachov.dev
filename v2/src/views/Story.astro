@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SynaplyLogo from '../components/SynaplyLogo.astro';
+import { content } from '../data/content';
+import { ui as t } from '../i18n/ui';
+
+const { path, storyPageLead, storyLead, storyRoute, story, photos, descriptions } = content;
+// Chapters take their dates and titles from path; paragraphs are indexes into story.paragraphs.
+const chapters = [
+  { paragraphs: [0], photo: photos.storyKinotur },
+  { paragraphs: [1, 2], photo: photos.storySet, strip: photos.storyStrip },
+  { paragraphs: [3], photo: photos.storyNorway },
+  { paragraphs: [4, 5], screen: photos.storySynaply },
+].map((c, i) => ({ ...c, ...path[i], text: c.paragraphs.map((n) => story.paragraphs[n]) }));
+---
+<Base title={t.nav.story} description={descriptions.story}>
+  <div class="progress" aria-hidden="true"></div>
+  <PageHead title={t.nav.story} lead={storyPageLead} id="story-title" />
+
+  <section aria-labelledby="journey">
+  <div data-rv class="sec-head mb-6">
+    <h2 id="journey" class="h2-sm trim-top">{t.journey}</h2>
+    <span class="note">{t.sinceNow}</span>
+  </div>
+  <div data-rv class="card card-dark on-dark p-[clamp(28px,4vw,52px)]">
+    <p data-draw="chart" class="story-lead m-0 font-display font-semibold leading-[1.05] tracking-[-0.035em] text-balance" style="font-size: clamp(34px, 5vw, 64px)" set:html={storyLead} />
+    <ol data-draw="chart" class="route m-0 mt-[clamp(40px,5.5vw,76px)] list-none p-0">
+      {storyRoute.map((r, i) => (
+        <li style={`--i: ${i}`}>
+          <span class="meta">{r.when}</span>
+          <strong class="font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em]">{r.place}</strong>
+          <span class="max-w-[290px] text-[16px] leading-normal text-dark-1">{r.text}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  </section>
+
+  <div class="mt-[clamp(40px,5vw,72px)] flex flex-col gap-[clamp(48px,6vw,88px)]">
+    {chapters.map((c, i) => (
+      <section
+        data-rv={c.screen ? '' : undefined}
+        aria-labelledby={`ch-${i + 1}`}
+        class:list={[
+          'grid items-center gap-x-[clamp(28px,4vw,64px)] gap-y-7',
+          c.screen
+            ? 'rounded-[28px] bg-blue-soft p-[clamp(24px,4vw,56px)] lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]'
+            : i % 2 ? 'lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]' : 'lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]',
+        ]}
+      >
+        <div data-rv class:list={['flex min-w-0 flex-col gap-5', i % 2 === 1 && c.photo && 'lg:order-2']}>
+          <div class="flex flex-col gap-2.5">
+            <span class:list={['meta', c.current && 'font-medium text-accent-ink', c.screen && 'text-blue-ink-2']}>{c.when}</span>
+            <h2 id={`ch-${i + 1}`} class="m-0 font-display font-semibold leading-[1.1] tracking-[-0.03em]" style="font-size: clamp(28px, 3vw, 40px)">{c.screen ? <SynaplyLogo /> : c.title}</h2>
+          </div>
+          <div class="story flex min-w-0 flex-col gap-[18px]">
+            {c.text.map((p) => <p set:html={p} />)}
+          </div>
+        </div>
+        {c.photo && (
+          <figure data-rv class="m-0 flex min-w-0 flex-col gap-3">
+            <span class="photo rounded-[28px]"><Image src={c.photo.img} alt={c.photo.alt} width={1300} widths={[400, 700, 1000, 1300]} sizes="(min-width: 1024px) 620px, 92vw"
+                   format="webp" quality={78} class="aspect-[3/2] w-full object-cover" style={`object-position: ${c.photo.pos}`} /></span>
+            {c.strip && (
+              <div class="grid grid-cols-3 gap-3">
+                {c.strip.map((ph) => (
+                  <span class="photo rounded-[16px]"><Image src={ph.img} alt={ph.alt} width={640} widths={[200, 400, 640]} sizes="(min-width: 1024px) 200px, 30vw"
+                         format="webp" quality={78} class="aspect-[4/3] w-full object-cover" style={`object-position: ${ph.pos}`} /></span>
+                ))}
+              </div>
+            )}
+            <figcaption class="meta">{c.photo.caption}</figcaption>
+          </figure>
+        )}
+        {c.screen && (
+          <figure data-rv class="m-0 flex min-w-0 flex-col gap-4">
+            <Image src={c.screen.img} alt={c.screen.alt} width={1200} widths={[400, 700, 1000, 1200]} sizes="(min-width: 1024px) 540px, 86vw"
+                   format="webp" quality={88} class="h-auto w-full rounded-[20px] shadow-[0_16px_40px_-12px_rgba(20,30,80,0.22)]" />
+            <figcaption class="meta text-blue-ink-2">{c.screen.caption}</figcaption>
+          </figure>
+        )}
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  /* Reading progress: a line with a playhead at its end, driven by the scroll (no JS; hidden where unsupported) */
+  .progress { display: none; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .progress { position: fixed; z-index: 40; inset: 0 0 auto; display: block; height: 3px; background: var(--color-accent); pointer-events: none; animation: progress linear both; animation-timeline: scroll(root); }
+      .progress::after { content: ''; position: absolute; top: 0; right: 0; width: 12px; height: 12px; background: inherit; clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%); }
+    }
+  }
+  @keyframes progress { from { transform: translateX(-100%); } to { transform: none; } }
+
+  .story-lead :global(em) { display: block; font-style: normal; color: var(--color-accent); } /* the one exception to the dot-only rule */
+
+  /* Route: dots on a line, vertical on phones, horizontal from 768px */
+  .route { display: grid; }
+  .route li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0 0 36px 36px; }
+  .route li:last-child { padding-bottom: 0; }
+  .route li::before { content: ''; position: absolute; z-index: 1; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-ink); border: 2px solid var(--color-dark-2); }
+  .route li:last-child::before { background: var(--color-accent); border-color: var(--color-accent); }
+  .route li:not(:last-child)::after { content: ''; position: absolute; left: 7px; top: 18px; bottom: -2px; width: 2px; background: var(--color-dark-line); }
+  @media (min-width: 48rem) {
+    .route { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .route li, .route li:last-child { padding: 40px 28px 0 0; }
+    .route li::before { top: 0; }
+    .route li:not(:last-child)::after { left: 16px; right: 0; top: 7px; bottom: auto; width: auto; height: 2px; }
+  }
+
+  /* With Motion.astro: the white line, then the orange one; the route draws from city to city, and the last dot (now) pulses softly */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .route { --start: .3s; --step: .6s; }
+    .route li { --at: calc(var(--start) + var(--i) * var(--step)); }
+    .route li:last-child::after { content: ''; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent); opacity: 0; animation: pulse-dot 2.4s ease-out calc(var(--at) + .8s) infinite; }
+    :global(.motion) .route:global(:not(.in)) li:last-child::after { animation: none; } /* the pulse waits for the route */
+    :global(.motion) .story-lead:global(:not(.in)), :global(.motion) .route:global(:not(.in)) { opacity: 0; }
+    :global(.motion) .story-lead:global(.in:not(.past)) { animation: show .6s ease-out .1s backwards; }
+    :global(.motion) .story-lead:global(.in:not(.past)) :global(em) { animation: slide .7s cubic-bezier(.2, .7, .2, 1) .6s backwards; }
+    :global(.motion) .route:global(.in:not(.past)) li > * { animation: show .5s ease-out var(--at) backwards; }
+    :global(.motion) .route:global(.in:not(.past)) li::before { animation: point .45s cubic-bezier(.3, 1.6, .6, 1) var(--at) backwards; }
+    :global(.motion) .route:global(.in:not(.past)) li:not(:last-child)::after { transform-origin: 0 0; animation: line-y var(--step) linear var(--at) backwards; }
+  }
+  @media screen and (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    .route { --start: 1.1s; } /* here the slogan is on screen too and goes first */
+    .route li:last-child::after { top: 0; }
+    :global(.motion) .route:global(.in:not(.past)) li:not(:last-child)::after { animation-name: line-x; }
+  }
+  @keyframes show { from { opacity: 0; } }
+  @keyframes slide { from { opacity: 0; translate: -24px 0; } }
+  @keyframes point { from { scale: 0; } }
+  @keyframes line-x { from { scale: 0 1; } }
+  @keyframes line-y { from { scale: 1 0; } }
+
+  .story > p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--color-ink-2); }
+</style>

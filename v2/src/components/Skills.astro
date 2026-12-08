@@ -1,0 +1,59 @@
+---
+// Skills on the home page: rows that link to the cases on /work, then tools, technical and languages.
+import { content } from '../data/content';
+import { ui as t } from '../i18n/ui';
+
+const { projects, skillProofs, skills, tools, methods } = content;
+const [toolsCard, technical, languages] = skills;
+const caseHref = (n: number) => `/work/#${projects[n].featured ? 'featured' : `case-${n + 1}`}`;
+---
+<section id="skills" class="sec scroll-mt-6" aria-labelledby="sk">
+  <h2 id="sk" data-rv class="h2 mb-8">{t.skills}</h2>
+  <ul data-rv class="proof m-0 list-none rounded-[24px] border border-line bg-white px-7 py-2">
+    {skillProofs.map((s) => (
+      <li data-rv>
+        <h3 class="m-0 font-display text-[22px] font-semibold tracking-[-0.015em]">{s.title}</h3>
+        <p class="m-0 text-[15px] leading-normal text-ink-3">{s.text}</p>
+        <a href={caseHref(s.project)} class="lift">
+          <strong data-count class="metric text-[30px]">{s.big}</strong>
+          <span class="meta">{s.label} <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-4 grid gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)]">
+    <div data-rv class="flex flex-col gap-3.5 rounded-[24px] border border-line bg-white p-7">
+      <h3 class="m-0 font-display text-[22px] font-semibold tracking-[-0.015em]">{toolsCard.title}</h3>
+      <div class="flex flex-wrap gap-2">{methods.map((m) => <span class="chip chip-method">{m}</span>)}</div>
+      <div class="flex flex-wrap gap-2">{tools.map((tool) => <span class="chip">{tool}</span>)}</div>
+    </div>
+    <div data-rv class="flex flex-col gap-3.5 rounded-[24px] border border-accent bg-accent p-7 text-white">
+      <h3 class="m-0 font-display text-[22px] font-semibold tracking-[-0.015em]">{technical.title}</h3>
+      <ul class="skill-list m-0 flex list-none flex-col gap-2 p-0 text-[15px] leading-normal">
+        {technical.items.map((it) => <li set:html={it} />)}
+      </ul>
+    </div>
+    <div data-rv class="flex flex-wrap items-baseline gap-x-8 gap-y-2 rounded-[24px] border border-line bg-white px-7 py-5 md:col-span-2">
+      <h3 class="m-0 font-display text-[18px] font-semibold tracking-[-0.015em]">{languages.title}</h3>
+      <ul class="m-0 flex list-none flex-wrap gap-x-8 gap-y-2 p-0 text-[15px] leading-normal">
+        {languages.items.map((it) => <li>{it}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chip-method { background: var(--color-bg); border-color: var(--color-bg); }
+
+  /* Skill, one line, and the number of the case that proves it. One column on phones. */
+  .proof li { display: grid; gap: 6px 24px; padding: 20px 0; border-bottom: 1px solid var(--color-line-2); }
+  .proof li:last-child { border-bottom: 0; }
+  .proof a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 6px; text-decoration: none; }
+  .proof a:hover .meta { color: var(--color-ink); }
+  @media (min-width: 48rem) { /* subgrid keeps the three columns aligned across rows */
+    .proof { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 32px; }
+    .proof li { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+    .proof a { justify-content: flex-end; margin-top: 0; }
+  }
+  .skill-list :global(b) { font-weight: 600; }
+</style>

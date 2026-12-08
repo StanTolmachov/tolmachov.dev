@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SynaplyLogo from '../components/SynaplyLogo.astro';
+import { content } from '../data/content';
+import { ui as t } from '../i18n/ui';
+
+const { films, tvSeries, clips, synaply, links, projects, workLead, photos, descriptions } = content;
+const featured = projects.find((p) => p.featured)!;
+const others = projects.filter((p) => !p.featured);
+const pmCount = films.filter((f) => f.pm).length;
+const pm = t.pmOnFilms(pmCount, films.length);
+const gridFilms = films.filter((f) => !f.earlier);
+const earlierFilms = films.filter((f) => f.earlier);
+const highlights = films.filter((f) => f.highlight).sort((a, b) => a.year - b.year); // Oscar nominee first
+---
+<Base title={t.nav.work} description={descriptions.work}>
+  <PageHead title={t.nav.work} lead={workLead} id="work-title" />
+
+  <!-- Projects -->
+  <section id="projects" class="scroll-mt-6" aria-labelledby="proj">
+    <div data-rv class="sec-head mb-6">
+      <h2 id="proj" class="h2-sm trim-top">{t.projects}</h2>
+      <span class="note">{t.featuredMore(others.length)}</span>
+    </div>
+
+    <article id="featured" data-rv class="card card-dark on-dark flex scroll-mt-6 flex-wrap overflow-hidden">
+      <div class="relative min-h-[420px] min-w-0 flex-[1_1_380px]">
+        <span class="photo absolute inset-0"><Image src={photos.featured.img} alt={photos.featured.alt} width={1600} widths={[960, 1600]} sizes="1100px"
+               format="webp" quality={76} loading="eager" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" style={`object-position: ${photos.featured.pos}`} /></span>
+      </div>
+      <div class="flex min-w-0 flex-[1.4_1_480px] flex-col gap-5 p-[clamp(28px,4vw,52px)]">
+        <span class="eyebrow">{t.featured} · {featured.meta}</span>
+        <span class="text-[15px] text-dark-1">{featured.role}</span>
+        <h3 class="m-0 font-display font-semibold leading-[1.05] tracking-[-0.03em]" style="font-size: clamp(32px, 3.4vw, 48px)">{t.featuredTitle}<span class="dot">.</span></h3>
+        {featured.facts && (
+          <ul class="m-0 flex list-none flex-wrap gap-x-8 gap-y-4 p-0">
+            {featured.facts.map(([n, label]) => (
+              <li><strong data-count class="metric block text-[34px]">{n}</strong><span class="mt-1.5 block text-[14px] text-dark-1">{label}</span></li>
+            ))}
+          </ul>
+        )}
+        <dl class="m-0 flex flex-col gap-4">
+          <div><dt class="eyebrow">{t.context}</dt><dd class="m-0 mt-1.5 text-[16px] leading-[1.55] text-dark-1" set:html={featured.context} /></div>
+          <div><dt class="eyebrow">{t.whatIDid}</dt><dd class="m-0 mt-1.5 text-[16px] leading-[1.55] text-dark-1" set:html={featured.did} /></div>
+          <div><dt class="eyebrow">{t.result}</dt><dd class="m-0 mt-1.5 font-display text-[21px] font-medium leading-[1.35]" set:html={featured.result} /></div>
+        </dl>
+        <div class="tags">{featured.tags.map((t) => <span class="tag">{t}</span>)}</div>
+      </div>
+    </article>
+
+    <ul class="m-0 mt-4 grid list-none gap-4 p-0 grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+      {others.map((p) => (
+        <li id={`case-${projects.indexOf(p) + 1}`} data-rv class="card card-white flex scroll-mt-6 flex-col gap-3.5 rounded-[24px] p-7">
+          <span class="eyebrow">{p.meta}</span>
+          <p data-count class="m-0 metric whitespace-nowrap text-[34px]">{p.big}</p>
+          <h3 class="m-0 font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.02em]" set:html={p.title} />
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-3" set:html={p.summary} />
+          <div class="tags mt-auto">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Software -->
+  <section id="software" class="sec flex scroll-mt-6 flex-wrap gap-4" aria-labelledby="sw">
+    <div data-rv class="flex min-w-0 flex-[999_1_560px] flex-col gap-5 rounded-[28px] bg-blue-soft p-[clamp(28px,4vw,48px)]">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="eyebrow text-blue-ink-2">{synaply.meta}</span>
+        <span class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-[7px] text-[13px] font-medium">
+          <span aria-hidden="true" class="size-2 rounded-full bg-green"></span>{synaply.status}
+        </span>
+      </div>
+      <h2 id="sw" class="m-0 font-display font-semibold leading-[0.95] tracking-[-0.045em]" style="font-size: clamp(48px, 5.6vw, 80px)"><SynaplyLogo /></h2>
+      <p class="m-0 text-[18px] font-medium text-blue-ink">{synaply.tagline}</p>
+      {synaply.paragraphs.map((t) => <p class="m-0 max-w-[680px] text-[16px] leading-[1.6] text-blue-ink">{t}</p>)}
+      <a href={synaply.url} class="btn btn-dark mt-auto self-start" rel="noopener" target="_blank">synaply.me&nbsp;<span aria-hidden="true">↗</span></a>
+    </div>
+    <div data-rv class="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5 rounded-[28px] border border-line bg-white p-8">
+      <span class="eyebrow">{t.howIRanIt}</span>
+      <ol data-draw="chart" class="stages m-0 ml-1 flex list-none flex-col gap-3.5">
+        {synaply.stages.map(([when, what], i) => (
+          <li class="relative pl-5" style={`--i: ${i}`}>
+            <span aria-hidden="true" class="point absolute -left-[6px] top-[6px] size-2.5 rounded-full bg-accent"></span>
+            <span class="meta block">{when}</span>
+            <strong class="mt-0.5 block font-display text-[17px] font-semibold leading-[1.2] tracking-[-0.01em]">{what}</strong>
+          </li>
+        ))}
+      </ol>
+      <p class="m-0 text-[16px] leading-[1.6] text-ink-3">{synaply.howIRanIt}</p>
+      <div class="tags mt-auto">
+        {synaply.stack.map((t) => <span class="tag">{t}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Films -->
+  <section id="films" class="sec scroll-mt-6" aria-labelledby="films-h">
+    <div data-rv class="sec-head">
+      <h2 id="films-h" class="h2-sm">{t.films}</h2>
+      <span class="note">{t.mastersFor}</span>
+    </div>
+    <p data-rv class="m-0 pt-6 text-[20px] leading-[1.15] tracking-[-0.01em] sm:text-[23px]"><span class="mr-1 text-[34px] font-semibold tracking-[-0.03em] text-accent sm:text-[40px]">{pm.role}</span> <span class="whitespace-nowrap">{pm.rest}</span></p>
+    <ul class="m-0 mt-6 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
+      {highlights.map((f) => (
+        <li data-rv class="card card-white flex items-center gap-5 rounded-[24px] p-5">
+          {f.poster && <Image src={f.poster} alt="" width={180} format="webp" quality={76} class="aspect-[7/10] w-[84px] shrink-0 rounded-[10px] object-cover" />}
+          <div class="min-w-0">
+            <p class="m-0 font-display text-[20px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[24px]">{f.highlight!.title}</p>
+            <p class="m-0 mt-2 text-[15px] leading-[1.45] text-ink-3" set:html={f.highlight!.text} />
+          </div>
+        </li>
+      ))}
+    </ul>
+    <!-- 12 films: 2, 3, 4 or 6 columns keep every row full. Subgrid lines up titles, years and roles across a row. -->
+    <ul class="m-0 grid list-none grid-cols-2 gap-x-3.5 p-0 pt-7 sm:grid-cols-3 md:grid-cols-4 min-[74rem]:grid-cols-6">
+      {gridFilms.map((f) => (
+        <li data-rv class="row-span-4 grid grid-rows-subgrid pb-6">
+          <div class="relative mb-2.5">
+            {f.poster ? (
+              <span class="frame rounded-[12px]"><Image src={f.poster} alt={`${f.title}, ${t.poster}`} width={400} widths={[200, 400]} sizes="(min-width: 640px) 200px, 45vw" format="webp" quality={76}
+                     class="drift aspect-[7/10] w-full object-cover" /></span>
+            ) : (
+              <div class="flex aspect-[7/10] w-full items-end rounded-[12px] bg-[#e8e8e4] p-4 font-display text-[17px] font-semibold tracking-[-0.02em] text-muted-2" aria-hidden="true">{f.title}</div>
+            )}
+            {f.badge && <span class="absolute left-2 top-2 rounded-full bg-accent-soft px-[9px] py-1 text-[11px] font-semibold text-accent-ink">{f.badge}</span>}
+          </div>
+          <h3 class="m-0 font-display text-[15px] font-semibold leading-[1.2] tracking-[-0.02em] text-balance">{f.title.split(':')[0]}</h3>
+          <span class="meta mt-1">{f.year}{f.note && ` · ${f.note}`}</span>
+          <p class="m-0 mt-1 text-[12px] leading-[1.4] text-muted" title={f.pm ? `${t.pmRole} · ${f.rest}` : f.rest}>{f.short}</p>
+        </li>
+      ))}
+    </ul>
+    <p data-rv class="m-0 mt-7 text-[15px] leading-[1.6] text-ink-3"><strong>{t.tvSeries}</strong> {tvSeries.title} · {tvSeries.years} · {tvSeries.role.toLowerCase()}<br />
+      <strong>{t.earlier}</strong> {earlierFilms.map((f) => `${f.title} (${f.rest.toLowerCase()})`).join(' · ')} · {earlierFilms[0].year}<br />
+      <a href={links.imdb} class="link-u text-[15px]" rel="noopener" target="_blank">{t.imdbFull}</a></p>
+  </section>
+
+  <!-- Music videos & commercials -->
+  <section id="clips" class="sec scroll-mt-6" aria-labelledby="mv">
+    <div data-rv class="sec-head">
+      <h2 id="mv" class="h2-sm">{t.clipsTitle}</h2>
+    </div>
+    <div data-rv class="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 pt-6">
+      <p class="m-0 max-w-[520px] flex-[1_1_300px] text-[17px] font-medium leading-[1.5]">{t.clipsRole}</p>
+      <p class="m-0 flex items-center gap-4">
+        <strong data-count class="metric text-[48px]">{t.commercialsCount}</strong>
+        <span class="max-w-[280px] text-[15px] leading-[1.45] text-ink-3">{t.commercialsNote}</span>
+      </p>
+    </div>
+    <ul class="m-0 grid list-none gap-x-4 gap-y-7 p-0 pt-6 grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))]">
+      {clips.map((c) => (
+        <li data-rv class="flex flex-col gap-2.5">
+          <Image src={c.still} alt={`${c.name}${c.title ? ' — ' + c.title : ''}, ${t.still}`} width={560} widths={[320, 560]} sizes="(min-width: 900px) 300px, 90vw"
+                 format="webp" quality={76} class="aspect-video w-full rounded-[16px] object-cover" style={c.pos && `object-position: ${c.pos}`} />
+          <div class="flex items-baseline justify-between gap-3">
+            <strong class="font-display text-[20px] font-semibold tracking-[-0.015em]">{c.name}{c.title && <span class="font-medium text-muted"> — {c.title}</span>}</strong>
+            <span class="meta flex-none whitespace-nowrap">{t.clipType[c.type]}</span>
+          </div>
+          {c.editor && <span class="self-start rounded-full bg-accent-soft px-[9px] py-1 text-[11px] font-semibold text-accent-ink">{t.plusEditor}</span>}
+          {c.url && <a href={c.url} class="link-u mt-auto self-start text-[14px]" rel="noopener" target="_blank" aria-label={`${t.watch.replace(' ↗', '')}: ${c.name}`}>{t.watch}</a>}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  /* Synaply stages: a line with dots. With Motion.astro the line draws top down and the stages follow it;
+     the last dot (the pilot running now) pulses softly. */
+  .stages { position: relative; padding: 0 0 0 2px; }
+  .stages::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--color-accent-soft); transform-origin: top; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .stages li:last-child .point::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--color-accent); opacity: 0; animation: pulse-dot 2.4s ease-out calc(1.1s + var(--i) * .5s) infinite; }
+    :global(.motion) .stages:global(:not(.in)) li:last-child .point::after { animation: none; } /* the pulse waits for the line */
+    :global(.motion) .stages:global(:not(.in))::before { transform: scaleY(0); }
+    :global(.motion) .stages:global(:not(.in)) li { opacity: 0; }
+    :global(.motion) .stages:global(.in:not(.past))::before { animation: line 1.4s linear .3s backwards; }
+    :global(.motion) .stages:global(.in:not(.past)) li { animation: stage .5s ease-out calc(.35s + var(--i) * .5s) backwards; }
+    :global(.motion) .stages:global(.in:not(.past)) .point { animation: point .5s cubic-bezier(.3, 1.6, .6, 1) calc(.35s + var(--i) * .5s) backwards; }
+  }
+  @keyframes line { from { transform: scaleY(0); } }
+  @keyframes stage { from { opacity: 0; } }
+  @keyframes point { from { scale: 0; } }
+</style>

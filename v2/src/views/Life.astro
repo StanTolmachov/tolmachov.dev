@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { content } from '../data/content';
+import { ui as t } from '../i18n/ui';
+
+const { lifeLead, hobbies, gallery, descriptions } = content;
+---
+<Base title={t.nav.life} description={descriptions.life}>
+  <PageHead title={t.nav.life} lead={lifeLead} id="life-title" />
+
+  <section id="hobbies" class="hobbies-box scroll-mt-6" aria-labelledby="hob">
+    <div data-rv class="sec-head mb-6">
+      <h2 id="hob" class="h2-sm trim-top">{t.hobbiesTitle}</h2>
+    </div>
+    <ul class="hobbies m-0 grid list-none gap-3 p-0">
+      {hobbies.map((h, i) => (
+        <li data-rv class:list={['relative overflow-hidden rounded-[18px] bg-[#e8e8e4]', h.size]}>
+          {h.img && <span class="photo absolute inset-0"><Image src={h.img} alt={h.alt ?? h.title} width={1200} widths={[320, 640, 900, 1200]} sizes={h.size === 'big' ? '(min-width: 960px) 640px, 100vw' : '(min-width: 960px) 440px, 70vw'}
+                           format="webp" quality={76} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} class="absolute inset-0 h-full w-full object-cover" style={h.pos && `object-position: ${h.pos}`} /></span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="gallery" class="sec scroll-mt-6" aria-labelledby="gal">
+    <div data-rv class="sec-head mb-6">
+      <h2 id="gal" class="h2-sm">{t.galleryTitle}</h2>
+      <span class="note">{t.photos(gallery.length)}</span>
+    </div>
+    <ul class="gallery m-0 grid list-none gap-3 p-0">
+      {gallery.map((s) => (
+        <li data-rv class:list={['relative overflow-hidden rounded-[18px] bg-[#e8e8e4]', s.size]}>
+          <span class="photo absolute inset-0"><Image src={s.img} alt={s.caption} width={840} widths={[360, 560, 840]} sizes="(min-width: 1000px) 33vw, 90vw" format="webp" quality={74}
+                 class="absolute inset-0 h-full w-full object-cover" style={s.pos && `object-position: ${s.pos}`} /></span>
+          <span class="absolute bottom-2.5 left-2.5 rounded-full bg-white/95 px-3 py-1.5 font-mono text-[11px]">{s.caption}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  /* 11 photos: 2 big (2×2), 3 vertical (two rows), 6 single = 20 cells: no holes at 2 and 4 columns. Row height keeps single frames 4:3. */
+  .hobbies-box { container-type: inline-size; }
+  .hobbies { --cols: 2; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: calc((100cqw - (var(--cols) - 1) * 12px) / var(--cols) * 0.75); grid-auto-flow: dense; }
+  .hobbies .tall, .hobbies .big { grid-row: span 2; }
+  .hobbies .big { grid-column: span 2; }
+  @media (min-width: 960px) { .hobbies { --cols: 4; } }
+
+  /* Frames follow the photos' own 16:9. 17 photos: full rows at 1, 2 and 3 columns. */
+  .gallery { grid-template-columns: 1fr; grid-auto-flow: dense; }
+  .gallery li { aspect-ratio: 16 / 9; }
+  @media (min-width: 600px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .gallery .big { grid-column: span 2; }
+  }
+  @media (min-width: 960px) {
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+    .gallery .big, .gallery .tall { grid-row: span 2; }
+    .gallery .tall { aspect-ratio: auto; }
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+// Page title "Work." + lead, used on inner pages. One fixed rhythm: text boxes are trimmed to cap height and baseline,
+// so the gaps above and below are the same on every page. From 1024px the lead is centred on the title's capital letters
+// (descenders don't count), and its length doesn't move anything.
+interface Props { title: string; lead?: string; id?: string }
+const { title, lead, id } = Astro.props;
+---
+<section class="flex flex-col gap-8 pt-[clamp(40px,6.2vw,84px)] pb-[clamp(52px,6.5vw,84px)] lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+  <h1 id={id} class="display trim">{title}<span class="dot">.</span></h1>
+  {lead && <p class="lead trim w-full max-w-[520px] lg:-my-8">{lead}</p>}
+</section>

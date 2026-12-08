@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { content } from '../data/content';
+import { ui as t } from '../i18n/ui';
+---
+<Base title={t.notFound} description={content.descriptions.notFound} noindex>
+  <section class="flex flex-wrap items-end justify-between gap-6 py-[clamp(48px,8vw,120px)]">
+    <h1 class="display">{t.notFound}<span class="dot">.</span></h1>
+    <a class="btn btn-dark" href="/">{t.backHome} <span aria-hidden="true">→</span></a>
+  </section>
+</Base>

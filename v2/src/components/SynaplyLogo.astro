@@ -1,0 +1,10 @@
+---
+// Synaply wordmark from the product's v2 design: mark + name in Geist 600. Scales with the heading's font size.
+import '@fontsource/geist/latin-600.css';
+---
+<span class="logo"><svg viewBox="8 7 48 50" fill="none" aria-hidden="true"><g stroke-width="5.5" stroke-linecap="round"><path d="M46 18 C46 9 18 8 18 20 C18 27 27 29.6 36 30.6" stroke="var(--synaply)" /><path d="M18 46 C18 55 46 56 46 44 C46 37 37 34.4 28 33.4" stroke="currentColor" /></g><circle cx="46" cy="18" r="8" fill="var(--synaply)" /><circle cx="18" cy="46" r="8" fill="currentColor" /></svg>Synaply</span>
+
+<style>
+  .logo { --synaply: oklch(0.53 0.15 262); display: inline-flex; align-items: center; gap: 0.24em; font-family: 'Geist', var(--font-display); font-weight: 600; letter-spacing: -0.055em; }
+  .logo svg { flex: none; width: auto; height: 0.92em; }
+</style>

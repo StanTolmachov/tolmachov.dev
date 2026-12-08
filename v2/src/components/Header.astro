@@ -1,0 +1,25 @@
+---
+import { ui as t } from '../i18n/ui';
+import { content } from '../data/content';
+const { person } = content;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { label: t.nav.work, href: '/work/' },
+  { label: t.nav.story, href: '/story/' },
+  { label: t.nav.life, href: '/life/' },
+];
+---
+<header class="site-header wrap flex flex-wrap items-center justify-between gap-4 py-7">
+  <a href="/" class="flex items-center gap-3 font-display text-[18px] font-semibold" aria-label={`${person.name} — ${t.home}`}>
+    <span aria-hidden="true" class="inline-flex size-9 items-center justify-center rounded-[10px] bg-ink text-[15px] tracking-[-0.02em] text-white">ST</span>
+    <span class="brand-name">{person.name}</span>
+  </a>
+  <nav aria-label={t.navLabel}>
+    <ul class="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-[15px] font-medium">
+      {nav.map((item) => (
+        <li><a href={item.href} class="nav-pill" aria-current={item.href.replace(/\/$/, '') === path ? 'page' : undefined}>{item.label}</a></li>
+      ))}
+      <li class="nav-cta ml-2"><a href={`mailto:${person.email}`} class="nav-pill bg-ink text-white hover:bg-ink-2">{t.getInTouch}</a></li>
+    </ul>
+  </nav>
+</header>
