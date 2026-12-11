@@ -7,6 +7,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       lastmod: new Date(),
+      filter: (page) => page !== 'https://tolmachov.dev/work/', // redirects to the home page
     }),
   ],
   build: {

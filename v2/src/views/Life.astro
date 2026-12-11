@@ -19,6 +19,7 @@ const { lifeLead, hobbies, gallery, descriptions } = content;
         <li data-rv class:list={['relative overflow-hidden rounded-[18px] bg-[#e8e8e4]', h.size]}>
           {h.img && <span class="photo absolute inset-0"><Image src={h.img} alt={h.alt ?? h.title} width={1200} widths={[320, 640, 900, 1200]} sizes={h.size === 'big' ? '(min-width: 960px) 640px, 100vw' : '(min-width: 960px) 440px, 70vw'}
                            format="webp" quality={76} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} class="absolute inset-0 h-full w-full object-cover" style={h.pos && `object-position: ${h.pos}`} /></span>}
+          <span class="absolute bottom-2.5 left-2.5 rounded-full bg-white/95 px-3 py-1.5 font-mono text-[11px]">{h.title}</span>
         </li>
       ))}
     </ul>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import ThemeInit from '../components/ThemeInit.astro';
 import Motion from '../components/Motion.astro';
 import NextPage from '../components/NextPage.astro';
 import Footer from '../components/Footer.astro';
@@ -54,9 +55,9 @@ const jsonLd = {
       birthPlace: { '@type': 'Place', name: 'Zaporizhzhia, Ukraine' },
       address: { '@type': 'PostalAddress', addressCountry: 'NO' },
       knowsLanguage: ['uk', 'ru', 'en'],
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Zaporizhzhia Polytechnic National University' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Zaporizhzhia National Technical University' },
       jobTitle: 'Project manager',
-      award: 'Golden Dzyga 2021 nomination — Best Visual Effects',
+      award: 'Ukrainian Film Academy 2021 nomination — Best Visual Effects',
       sameAs: [links.linkedin, links.github, links.imdb],
     },
   ],
@@ -71,7 +72,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
     <meta name="theme-color" content="#F4F4F2" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -96,6 +97,7 @@ const jsonLd = {
     <meta name="twitter:image:alt" content={`${person.name} — ${person.role}`} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <ThemeInit />
     <Motion />
   </head>
   <body class="min-h-dvh">

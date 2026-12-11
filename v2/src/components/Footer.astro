@@ -1,24 +1,17 @@
 ---
-// Dark contact block at the bottom of every page. The same on all pages.
+// One dark line at the bottom of every page: profiles and ©. The email and the CV are in the contact block (NextPage).
 import { ui as t } from '../i18n/ui';
 import { content } from '../data/content';
-const { person, socials, links } = content;
+const { person, socials } = content;
 const year = new Date().getFullYear();
 ---
 <footer id="contact" class="wrap flow-root">
-  <div class="card-dark on-dark mt-[clamp(72px,9vw,120px)] mb-8 flex flex-col gap-10 rounded-[28px] p-[clamp(28px,4vw,52px)]">
-    <div class="flex flex-col gap-4">
-      <p class="eyebrow m-0">{t.letsTalk}</p>
-      <a href={`mailto:${person.email}`}
-         class="font-display font-semibold leading-none tracking-[-0.045em] text-white [overflow-wrap:anywhere] hover:text-accent-soft"
-         style="font-size: min(6vw, 96px)">{person.email}</a>
-    </div>
-    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-dark-line pt-6">
+  <div class="card-dark on-dark mt-[clamp(56px,7vw,96px)] mb-8 rounded-[24px] px-[clamp(22px,3vw,36px)] py-[22px]">
+    <div class="flex flex-wrap items-center justify-between gap-4">
       <ul class="m-0 flex list-none flex-wrap gap-2.5 p-0" aria-label={t.profiles}>
         {socials.map((s) => (
           <li><a class="pill-dark inline-flex" href={s.href} rel="me noopener" target="_blank">{s.label}&nbsp;<span aria-hidden="true">↗</span></a></li>
         ))}
-        <li><a class="pill-dark inline-flex" href={links.cv} download hreflang="en" type="application/pdf" title={t.cvHint}>{t.downloadCv}&nbsp;<span aria-hidden="true">↓</span></a></li>
       </ul>
       <p class="m-0 text-[14px] text-dark-2">© {year} {person.name} · {person.location}</p>
     </div>

@@ -1,4 +1,15 @@
 ---
-import View from '../views/Work.astro';
+// The Work page moved to the home page (2026-12-11): old links, with or without an anchor, land on the same block there.
 ---
-<View />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Projects — Stanislav Tolmachov</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://tolmachov.dev/" />
+    <script is:inline>location.replace('/' + (location.hash || '#projects'));</script>
+    <noscript><meta http-equiv="refresh" content="0; url=/#projects" /></noscript>
+  </head>
+  <body><a href="/#projects">Projects</a></body>
+</html>

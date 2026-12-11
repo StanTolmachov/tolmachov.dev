@@ -12,7 +12,6 @@ import pEastman from '../assets/posters/eastman-en.jpg'; // our English version;
 import pAnton from '../assets/posters/anton.jpg';
 import pTaras from '../assets/posters/taras.jpg';
 import pMorshyn from '../assets/posters/11-children-from-morshyn-en.jpg'; // our English version; original: 11-children-from-morshyn.jpg
-import pSelfieparty from '../assets/posters/selfieparty.jpg';
 import pWinterOnFire from '../assets/posters/winter-on-fire.jpg';
 import pPawnshop from '../assets/posters/pawnshop.jpg';
 import pUnforgotten from '../assets/posters/unforgotten-shadows.jpg';
@@ -82,153 +81,150 @@ export const socials = [
   { label: 'IMDb', href: links.imdb },
 ];
 
-export const nav = [
-  { label: 'Work', href: '/work/' },
-  { label: 'Story', href: '/story/' },
-  { label: 'Life', href: '/life/' },
-];
-
 // ── Home ────────────────────────────────────────────────────────────
 
-// Line under "Project manager.", chosen by Stanislav on 2026-12-08.
-export const heroValue = 'From the cutting room to the product team.';
+// Line under "Project manager." (mock-up approved by Stanislav, 2026-12-11).
+export const heroValue = 'For software teams.';
 
-export const availability = 'Available now · open to project manager roles · remote (CET) or relocation · right to work in Norway';
+export const availability = 'Available now · remote, Ukraine & EU teams (CET) · right to work in Norway';
 
-// Verifiable numbers only (CV / content.md). 10 = films below where the role is post-production PM:
-// 9 MOVIESTIME films + #Selfieparty (freelance, while setting up the studio).
-export const numbers = [
-  { value: '13', label: 'years in film post-production' },
-  { value: '10', label: 'feature films as post-production project manager' },
-  { value: '~$60K', label: 'saved with one workflow change' },
-  { value: '100+', label: 'TV commercials prepared for national broadcast' },
+export const heroEntry =
+  'I’m moving into software on purpose. From film I bring budgets, risks and deadlines with full end-to-end ownership, and I’m ready for the daily operational work: backlog, stand-ups, status updates, follow-ups.';
+export const heroRoles = 'Open to Junior / Associate PM, Project & Delivery Coordinator and PMO\u00a0/\u00a0PMA roles.';
+
+// Verifiable numbers only. `count`: the number runs up from 0 on scroll.
+export const numbers: { value: string; label: string; count?: boolean }[] = [
+  { value: '1', label: 'AI web app I took from requirements to two pilots with adult learners' },
+  { value: '8', label: 'projects in parallel at my studio', count: true },
+  { value: '15+', label: 'people & vendors I coordinated directly on each film' },
+  { value: '6 years', label: 'running a remote studio, 2017 – 2023' },
 ];
 
 // Only tools confirmed in the CV.
-export const tools = ['Jira', 'Asana', 'Confluence', 'Google Workspace', 'Notion', 'Miro', 'Slack', 'Frame.io', 'Claude'];
+export const tools = ['Jira', 'Asana', 'Confluence', 'Google Workspace', 'Notion', 'Miro', 'Slack', 'Frame.io'];
 
-// No quotes until there is a real one with consent.
-export const references =
-  'For four years, clients gave me all their projects without a tender. References are available on request.';
-
-export interface PathStep { when: string; title: string; text: string; current?: boolean }
-export const path: PathStep[] = [
-  { when: '2009 – 2017', title: 'Kyiv post-production', text: 'Editor, online editor and finishing, incl. <em>Winter on Fire</em>.' },
-  { when: '2017 – 2023', title: 'MOVIESTIME, own studio', text: 'Post-production project manager on the producer’s side; from 2022, remotely from Norway.', current: true },
-  { when: '2022 → now', title: 'Norway', text: 'Moved north. In 2023 – 2024, a school teaching assistant: ran software workshops and mentored students.' },
-  { when: '2026 → now', title: 'Synaply', text: 'Built my own product; the second school pilot is running. Open to PM roles.' },
+// Testimonials: all three approved (Stanislav, 2026-12-11). A quote is built only when `approved` is true;
+// an unapproved one shows in `astro dev` only, marked as a draft. `lead` is shown large, `quote` is the text behind it.
+export interface Testimonial { who: string; lead: string; quote: string; name: string; title: string; source?: string; url: string; approved: boolean }
+export const testimonials: Testimonial[] = [
+  {
+    who: 'VFX vendor',
+    lead: 'With Stanislav, we always knew exactly what was expected of us.',
+    quote: 'We liked every project he oversaw. Each shot reached us with a clear brief and full technical specs before we began. His feedback was always consistent and straightforward. If the work matched the brief, he approved it. He never moved the goalposts halfway through a project. We would gladly work with him again.',
+    name: 'Aleksey Tarasenko', url: 'https://www.imdb.com/name/nm7424877/', title: 'VFX producer at Raketa Film', approved: true,
+  },
+  {
+    // Public talk at America House in Kyiv, translated from Ukrainian. May be trimmed, not extended.
+    who: 'Client',
+    lead: 'You don’t have to remind him of anything. You look, and it’s already done.',
+    quote: 'Stanislav is a great engineer, a film editor and, overall, a post-production supervisor. You come to post-production and the technical part is not your worry: he takes it all on himself and does it really well. I’d recommend him as one of the best specialists in Ukraine.',
+    name: 'Liubomyr Levytskyi', url: 'https://www.imdb.com/name/nm2463500/', title: 'Director and producer', source: 'Public talk at America House, Kyiv', approved: true,
+  },
+  {
+    who: 'Client',
+    lead: 'When things went off plan, he brought options — not panic.',
+    quote: 'Midway through a film, our VFX costs started running far over plan. Stanislav didn’t just flag the problem — he audited the scope, showed us clear options, and moved the work to a reliable second vendor without slowing production down. We spent half of what was projected and still hit our release date. On our next film, we brought him in from day one.',
+    name: 'Marianna Novikova', url: 'https://www.imdb.com/name/nm3902296/', title: 'Producer at Solar Media Entertainment', approved: true,
+  },
 ];
 
 // ── Story ───────────────────────────────────────────────────────────
 
-export const storyPageLead = 'How a film editor became a project manager.';
+export const storyPageLead = 'From editor to project manager in film. Now from film to tech.';
 
 // Opening card on /story: one line (<em> is a new row in accent) and the route below it.
-export const storyLead = 'New industry. Same rule: <em>the release date doesn’t move.</em>';
+export const storyLead = 'New industry, same job: <em>hold the release by prioritising scope and surfacing risks early.</em>';
 
 export const storyRoute = [
-  { when: '2004 – 2008', place: 'Zaporizhzhia', text: 'Grew up here, studied computer systems' },
+  { when: '2004 – 2008', place: 'Zaporizhzhia', text: 'Studied computer systems' },
   { when: '2009 – 2022', place: 'Kyiv', text: 'Editor, then project manager' },
   { when: '2022 → now', place: 'Norway', text: 'Studio remotely, then Synaply' },
 ];
 
-export const storyParagraphs = [
-  'I started as an editor on TV shows and commercials, then learned online editing and finishing at a digital intermediate lab, where I worked on <em>Winter on Fire</em>, the Oscar-nominated documentary, as an additional editor, video engineer and finishing editor. Later came more feature films, a TV series and music videos for artists such as THE HARDKISS, DZIDZIO and Boombox.',
-  'In 2017 I opened my own studio, MOVIESTIME.GROUP. I had noticed that producers contracted shooting, editing, VFX and colour separately, with no shared technical plan, and paid for it in rework and lost weeks. So I offered to be the person on the producer’s side who plans the work, assembles the team, briefs every contractor and checks every hand-off.',
-  'That meant up to eight projects in parallel, teams of freelancers and vendor companies across Ukraine and Europe, budgets to protect and deadlines that could not move. About half of our projects were rescues: tight deadlines, small budgets, work that had stalled somewhere else. All of them reached release on time, and clients kept coming back without tenders. In 2021 I was nominated for Best Visual Effects at the Golden Dzyga, Ukraine’s national film awards.',
-  'In 2022 I moved to Norway and kept running the studio remotely until 2023. For a school year I worked as a teaching assistant at a local upper secondary school, helping students with media production. That is also where I learned how Norwegian schools really work.',
-  'Software had been pulling at me for a while. I studied Go, finished an advanced mentorship programme, and in 2026 built Synaply: a language-learning platform for schools. I ran it like any project I’ve led: talked to teachers first, set the scope, kept a backlog and a decision log, ran pilots and shipped fixes after every round of feedback.',
-  'Now I’m open to project manager roles.',
-];
-
-export const storyCoda =
-  'The thread through all of it hasn’t changed: understand what people need, plan how to get there, and see it through to the end.';
-
-// Timeline on the home page: a Gantt chart. Years include both ends; notes may contain inline HTML (<em>).
-export interface GanttRow {
-  role: string;
-  short?: string; // for the narrow bars on phones
-  place: string;
-  from: number;
-  to: number;
-  now?: boolean;
-  key?: boolean; // accent bar
-  open?: boolean; // expanded on load
-  brief?: string; // text inside the bar
-  remoteFrom?: number; // hatched part
-  lane: 1 | 2; // column on the vertical (phone) scale
-  notes: string[];
-}
-export interface Milestone { year: number; text: string; lane: 1 | 2 }
-
-export const gantt: GanttRow[] = [
+// Story chapters (mock-up approved 2026-12-11). `photo` / `screen` are keys of `photos`; a chapter without either is text only.
+// Links go to the cases on the home page; the film in the VFX case is not named.
+export interface Chapter { id: string; when: string; title: string; key?: boolean; text: string[]; photo?: 'storyKinotur' | 'storySet' | 'storyNorway'; screen?: 'storySynaply' }
+export const chapters: Chapter[] = [
   {
-    role: 'Editor & finishing', place: 'Kyiv studios', from: 2009, to: 2017, lane: 1,
-    notes: [
-      '2009 – 2010: Pilot Studio, film editor on a TV show.',
-      '2010 – 2011: Wizard Postproduction, editor, broadcast mastering of TV commercials.',
-      '2011 – 2015: Kinotur Digital Intermediate Lab, online editor, film editor, QC. Including <em>Winter on Fire</em>: additional editor, video engineer, finishing.',
-      '2015: Flame Artist & VFX Management training, TAG advertising agency.',
-      '2016 – 2017: <em>The One Who Does Not Sleep</em>, TV series, film editor.',
+    id: 'ch-0', when: '2004 – 2008', title: 'Computers first',
+    text: [
+      'I studied computing in Zaporizhzhia: four years at the Zaporizhzhia College of Radio Electronics of Zaporizhzhia National Technical University, graduating in 2008 with a Junior Specialist diploma as a computer systems technician. My career went into film, but the systems thinking came with me, and software comes back later in this story.',
     ],
   },
   {
-    role: 'Freelance PM', place: '#Selfieparty', from: 2016, to: 2016, lane: 2,
-    notes: ['Feature film: post-production project manager, online editor and film editor.'],
-  },
-  {
-    role: 'Post-production PM', place: 'MOVIESTIME', from: 2017, to: 2023, lane: 2, key: true, open: true, brief: 'Up to 8 projects in parallel', remoteFrom: 2022,
-    notes: [
-      'Producer-side project management: plan, contractors, budget, delivery.',
-      'Final masters for cinemas, including North America, and for distribution on Netflix, Amazon and MEGOGO.',
-      'Golden Dzyga 2021: Best Visual Effects nomination.',
+    id: 'ch-1', when: '2009 – 2017', title: 'Kyiv post-production', photo: 'storyKinotur',
+    text: [
+      'I started in 2009 as a film editor on a TV show at Pilot Studio, then spent a year at Wizard Postproduction editing TV commercials and preparing them for national broadcast — my first work where a missed deadline simply wasn’t an option.',
+      'From 2011 to 2015 I worked at Kinotur, a digital intermediate lab: online editing and finishing — the last steps before a film’s release — plus quality control. There I worked on <em>Winter on Fire</em>, the Oscar-nominated documentary, as an additional editor, video engineer and finishing editor.',
+      'In 2015 I trained in Flame and VFX management at the TAG advertising agency; in 2016 – 2017 I was the film editor on a TV series, and along the way came music videos for artists such as THE HARDKISS, DZIDZIO and Boombox.',
+      'In 2016 I also ran post-production on the feature film <em>#Selfieparty</em> as a freelance project manager — my first time owning a film’s post from plan to delivery — and edited it too.',
     ],
   },
   {
-    role: 'Teaching assistant', place: 'Norway', from: 2023, to: 2024, lane: 1,
-    notes: ['Information & Media Production at an upper secondary school in Northern Norway: one-on-one mentoring and workshops on technical tools and software.'],
+    id: 'ch-2', when: '2017 – 2023', title: 'MOVIESTIME, own studio', key: true, photo: 'storySet',
+    text: [
+      'In 2017 I opened my own studio, MOVIESTIME. I had noticed that producers contracted shooting, editing, VFX and colour separately, with no shared technical plan, and paid for it in rework and lost weeks. So I offered to be the person on the producer’s side who plans the work, assembles the team, briefs every contractor and checks every hand-off.',
+      'That meant up to eight projects in parallel, teams of freelancers and vendor companies across Ukraine and Europe, budgets to protect and deadlines that could not move. About half of the projects came to me as rescues: tight deadlines, small budgets, work that had stalled somewhere else. <a href="/#case-2">The rescues reached release on time</a>, and the same clients then brought me their next projects from the very start. On one film I <a href="/#featured">cut the VFX budget in half</a>.',
+      '<span class="key">Working with VFX vendors is close to working with a software team: a clear brief, an estimate, scope traded against the date when risks appear, and acceptance against agreed criteria.</span>',
+      'I stayed hands-on as well: on most films I was also the VFX producer and online editor, and in 2021 I was personally nominated for Best Visual Effects by the Ukrainian Film Academy.',
+    ],
   },
   {
-    role: 'Go mentorship', place: 'Foxminded', from: 2025, to: 2026, lane: 1,
-    notes: ['Go Development, Advanced Mentorship Program. Before it, an online programme in backend development in Go, 2022 – 2024.'],
+    id: 'ch-3', when: '2022 → now', title: 'Norway', photo: 'storyNorway',
+    text: [
+      'In 2022 I moved to Norway and kept running the studio remotely until 2023.',
+      'For the 2023 – 2024 school year I worked as a teaching assistant at a local upper secondary school, in Information &amp; Media Production: one-on-one mentoring and workshops on media production tools and software. A year inside a school — timetables, teachers’ workloads, the way digital tools actually get used in class — is also how I learned how Norwegian schools really work.',
+    ],
   },
   {
-    role: 'Founder · project lead', short: 'Project lead', place: 'Synaply', from: 2026, to: 2026, now: true, lane: 2, key: true,
-    notes: ['AI-powered language-learning platform for schools. Two school pilots so far.'],
+    id: 'ch-3b', when: '2022 – 2026', title: 'Learning to build',
+    text: [
+      'From 2022 I studied how software gets made: an online programme through 2024, then a Go mentorship programme at Foxminded, finished in 2026 (Go basics, enough to build Synaply’s API). What I took from it is the delivery side: the development lifecycle, how APIs are designed, Git, code review, testing and releases. The aim was never to switch to engineering; it was to understand software work from the inside and talk with developers in their terms, the way I already understood every stage of post-production.',
+    ],
+  },
+  {
+    id: 'ch-4', when: '2026 → now', title: 'Synaply', screen: 'storySynaply',
+    text: [
+      'In 2026 I built Synaply: a language-learning web app where students get AI feedback in their own native language and teachers get classes, assignments and per-student progress. The pilots ran at an adult education school in Norway where I had studied myself a few years earlier; I had used every platform it works with, so I knew exactly where the gaps were.',
+      'I ran it like any project I’ve led — a PRD, a backlog with acceptance criteria and a Definition of Done, a 95-entry decision log — through two pilots, with feedback after every session and fixes shipped right away. Students rated the word breakdowns, the explanations in their own language and the practice highly.',
+      'The pilots ended in a product call: schools need one source with a ready-made course for the official curriculum, a content build too big to fund solo. So I paused the school version. Synaply stays a personal project; my focus now is a full-time PM role in a software team.',
+      '<a href="/#software" class="link-u text-blue-ink">The product case, decision by decision →</a>',
+    ],
   },
 ];
 
-export const milestones: Milestone[] = [
-  { year: 2015, text: '<em>Winter on Fire</em>', lane: 2 },
-  { year: 2021, text: 'Golden Dzyga nomination', lane: 1 },
-  { year: 2022, text: 'Move to Norway', lane: 1 },
+// Closing block on /story, outside the chapters.
+export const storyClosing =
+  'What I enjoy most is organising the work and making a real difference to the result. So now I’m looking for my first project manager role in a software team.';
+export const storyAvailability =
+  'Available now · Junior / Associate PM, Project & Delivery Coordinator, PMO / PMA · remote, Ukraine & EU (CET) · right to work in Norway';
+
+// Timeline on the home page: four milestones. `text` may contain inline HTML.
+export const milestones = [
+  { when: '2009 – 2017', title: 'Editor & finishing, Kyiv', text: 'TV, commercials and feature films, including the Oscar-nominated <i>Winter on Fire</i>.' },
+  { when: '2017 – 2023', title: 'MOVIESTIME — own studio', text: 'Post-production PM on the producer’s side; up to 8 projects in parallel.' },
+  { when: '2022 → now', title: 'Norway', text: 'Ran the studio remotely, then a teaching-assistant year at an upper secondary school.' },
+  { when: '2026 → now', title: 'Synaply — founder', text: 'Two pilots at an adult education school; now a personal project; my focus is a full-time PM role.' },
 ];
 
-export const methods = ['Agile', 'Scrum', 'Kanban'];
+export const methods = ['Agile', 'Kanban', 'Scope & change control', 'Release planning'];
 
 export interface SkillGroup {
   title: string;
-  items: { text: string; level?: string; todo?: boolean }[];
+  items: { text: string }[];
 }
 
-// Skills as proof: each skill points at a case on /work. Numbers and wording only from `projects` below.
-export interface SkillProof {
-  title: string;
-  text: string;
-  big: string; // the case number, shown in accent
-  label: string;
-  project: number; // index in `projects`
-}
-
+// Skills as proof: each skill points at its cases on the home page ([anchor, link text]).
+export interface SkillProof { title: string; text: string; cases: [string, string][] }
 export const skillProofs: SkillProof[] = [
-  { title: 'Scope & schedules', text: 'Parallel workstreams, one shared plan', big: '8', label: 'projects in parallel', project: 0 },
-  { title: 'Budgets', text: 'Plan, forecast, actual', big: '−50%', label: 'VFX budget', project: 2 },
-  { title: 'Risk', text: 'Risk management and recovery plans', big: '100%', label: 'rescue projects on time', project: 1 },
-  { title: 'Stakeholders', text: 'One point of contact; pilots to win a sceptic over', big: '~$60K', label: 'saved after a pilot', project: 3 },
-  { title: 'Vendors & teams', text: 'Freelancers and vendor companies, briefs, contracts, mentoring', big: '4 years', label: 'repeat clients, no tender', project: 0 },
+  { title: 'Scope & schedules', text: 'Scope and change control; parallel workstreams, one shared plan; resource planning', cases: [['studio', 'The studio'], ['software', 'Synaply']] },
+  { title: 'Budgets', text: 'Plan, forecast, actual', cases: [['featured', 'Halving a VFX budget']] },
+  { title: 'Risk', text: 'Risk management and recovery plans', cases: [['case-2', 'Rescue first']] },
+  { title: 'Stakeholders', text: 'One point of contact; regular status reporting to producers; pilots to win a sceptic over', cases: [['case-4', 'Finishing workflow pilot'], ['software', 'Synaply']] },
+  { title: 'Vendors & teams', text: 'Freelancers and vendor companies, briefs, contracts, mentoring', cases: [['studio', 'The studio']] },
 ];
 
-// Three cards under the proof rows: tools (chips), technical (accent card), languages (thin row).
+// Cards under the proof rows: tools (chips), technical, then languages and education as thin rows.
 // A <b> keyword at the start of an item is shown in semibold.
 export const skills: SkillGroup[] = [
   {
@@ -239,93 +235,113 @@ export const skills: SkillGroup[] = [
     title: 'Technical',
     items: [
       { text: '<b>Film</b> post-production, from edit to delivery' },
-      { text: '<b>Code</b> Go and APIs' },
-      { text: '<b>AI</b> coding agents, LLM APIs' },
+      { text: '<b>Software</b> development lifecycle, APIs; Go basics, enough to build Synaply’s API' },
+      { text: '<b>AI</b> Claude in everyday PM work: first drafts of specs and tickets, checks for missed edge cases, meeting summaries. Synaply itself is an LLM-based product.' },
     ],
   },
   {
     title: 'Languages',
     items: [
-      { text: 'Ukrainian', level: 'Native' },
-      { text: 'Russian', level: 'Native' },
-      { text: 'English', level: 'Working' },
+      { text: 'Ukrainian — native' },
+      { text: 'Russian — fluent' },
+      { text: 'English — B1' },
+    ],
+  },
+  {
+    title: 'Education',
+    items: [
+      { text: 'Junior Specialist diploma, computer systems technician (maintenance of computerised integrated and robotic systems) — Zaporizhzhia College of Radio Electronics, Zaporizhzhia National Technical University, 2004 – 2008' },
     ],
   },
 ];
 
-// ── Work ────────────────────────────────────────────────────────────
+// ── Projects (home page) ────────────────────────────────────────────
 
-export const workLead = 'Projects I’ve led, products I’ve built, films I’ve worked on.';
+// The studio itself: context for its four cases.
+export const studio = {
+  meta: 'MOVIESTIME · own studio · 2017 – 2023',
+  title: 'Post-production management on the producer’s side',
+  text: 'Producers contracted shooting, editing, VFX and colour separately, with no shared plan, and paid for it in rework and overruns. Launched a new service in Ukraine: one person on the producer’s side who scopes the work, designs the pipeline, assembles the vendor team and runs delivery through to release. No permanent staff: a new team of freelancers and vendor companies for every project. Feature films, commercials and music videos; dozens of commercials in the first year alone.',
+  stats: [['8', 'projects in parallel'], ['up to 6', 'vendor companies per project'], ['4 years', 'repeat clients, no tender'], ['~50', 'crew on a feature film in total']],
+};
 
 export interface Project {
-  title: string; // may contain <em>
+  id: string; // anchor: Skills, the “How I deliver” cards and /story link here
+  title: string;
   meta: string;
-  facts?: string[][]; // [number, label] row on the featured case
+  role?: string;
+  take: string; // the case in one sentence; may contain <em>
   context: string;
   did: string;
   result: string;
-  big: string; // headline number on the card
-  summary: string; // short card text
   tags: string[]; // PM keywords recruiters scan for
-  featured?: boolean;
-  role?: string;
+  featured?: boolean; // accent border, open by default
 }
 
 export const projects: Project[] = [
   {
-    title: 'Post-production management on the producer’s side',
-    meta: 'MOVIESTIME',
-    context: 'Producers contracted shooting, editing, VFX and colour separately, with no shared plan, and paid for it in rework and overruns.',
-    did: 'Launched a new service in Ukraine: one person on the producer’s side who scopes the work, designs the pipeline, assembles the vendor team and runs delivery through to release.',
-    result: 'Up to 8 projects in parallel: feature films, commercials and music videos. Dozens of commercials in the first year alone. For four years clients gave me all their projects without a tender.',
-    big: '8 in parallel',
-    summary: 'A new service in Ukraine: one person who plans the work, assembles the vendors and runs delivery. Up to 8 projects at once, four years of repeat clients without a tender.',
-    tags: ['new service', 'vendor teams'],
+    id: 'featured',
+    title: 'Halving a VFX budget', // the film must not be named in this case (2026-12-08)
+    meta: 'Budget · feature film',
+    role: 'My role: post-production project manager and VFX producer',
+    take: 'Found why fixes were quoted as new shots and moved ~90% of them to a vendor <em>three times cheaper</em> — the film shipped on time at <em>−50% VFX budget</em>.',
+    context: 'On a feature film, the VFX vendor quoted simple fixes as brand-new shots.',
+    did: 'Found the cause: the project files were lost, so every fix meant building the shot again. Brought the client a quote from another vendor, about three times lower, and moved about 90% of the shots there.',
+    result: 'The client switched vendors and got the film on time, for half the VFX budget or less.',
+    tags: ['budget', 'root cause', 'vendor negotiation', 'stakeholders'],
+    featured: true,
   },
   {
-    title: 'Rescue projects',
-    meta: 'MOVIESTIME',
-    context: 'About half of our projects came with near-impossible deadlines and budgets too small to hand everything to big, fast studios.',
+    id: 'case-2',
+    title: 'Rescue first, then every next project', // no «100%» (Stanislav, 2026-12-09)
+    meta: 'Delivery',
+    take: 'Half of the projects arrived broken or “impossible” — <em>every rescue shipped on time</em>, and those clients came back with their next projects from the start.',
+    context: 'A client’s first project with me was usually a broken or a very hard one: near-impossible deadlines, small budgets, work that had stalled somewhere else. About half of the studio’s projects were like this.',
     did: 'Ran normally sequential stages in parallel and split work by complexity and cost: simple tasks to smaller vendors, complex ones to premium studios.',
-    result: 'Every rescue project reached release on time.',
-    big: '100% on time',
-    summary: 'About half of our projects came with near-impossible deadlines and small budgets. I ran stages in parallel and split work by complexity and cost. All were released on time.',
+    result: 'The rescues reached release on time. After that the same clients brought me their next projects from the very start, and those ran smoothly.',
     tags: ['risk', 'deadlines'],
   },
   {
-    title: 'Halving a VFX budget', // the film must not be named in this case (2026-12-08)
-    meta: 'MOVIESTIME',
-    facts: [['−50%', 'VFX budget'], ['~90%', 'of shots moved'], ['On time', 'delivery']],
-    context: 'On a feature film, the VFX vendor quoted simple fixes as brand-new shots.',
-    did: 'Found the cause: lost project files. Brought the client a quote about three times lower.',
-    result: 'The client switched vendors and got the film on time, for half the VFX budget or less.',
-    big: '½',
-    summary: 'Found why the vendor quoted simple fixes as new shots, moved about 90% of the work to a vendor about three times cheaper, delivered on time.',
-    tags: ['budget', 'root cause', 'vendor negotiation', 'stakeholders'],
-    featured: true,
-    role: 'My role: post-production project manager and VFX producer',
-  },
-  {
-    title: 'A new colour grading workflow, piloted on one scene',
-    meta: 'MOVIESTIME',
+    id: 'case-4',
+    title: 'A cheaper finishing workflow, proven on one scene',
+    meta: 'Stakeholders',
+    take: 'Proved a cheaper finishing workflow on a single scene — it became the studio standard and <em>saved ~$60K across 10+ feature films</em>.',
     context: 'Finishing in a cinema with a projector was expensive, and a co-producer didn’t trust any other way.',
     did: 'Proposed finishing most of the film on a calibrated monitor and only the final pass in the cinema, and tested it on a single scene first.',
     result: 'The co-producer agreed, it became the studio standard, and it saved about $60,000 across 10+ feature films.',
-    big: '~$60K',
-    summary: 'A sceptical co-producer agreed after a test on a single scene. The workflow became the studio standard and saved about $60,000 across 10+ feature films.',
     tags: ['pilot', 'stakeholders'],
   },
   {
+    id: 'case-5',
     title: 'Remote studio before the pandemic',
-    meta: 'MOVIESTIME',
-    context: 'Terabytes of footage, several films at once, and clients who needed source files fast.',
+    meta: 'Process · from 2017',
+    take: 'Moved 300+ TB of footage and all reviews online before the pandemic: <em>storage costs −71%</em>, source delivery in <em>~3 minutes instead of a day</em>.',
+    context: 'More than 300 TB of footage, several films at once, and clients who needed source files fast.',
     did: 'Built a hybrid storage setup with a full cloud backup and moved reviews and delivery online.',
     result: 'Storage costs down 71%; source footage delivered to clients in about three minutes instead of a day.',
-    big: '−71%',
-    summary: 'Hybrid storage with a full cloud backup, reviews and delivery online. Storage costs down 71%; source footage delivered to clients in about three minutes instead of a day.',
     tags: ['process', 'remote teams'],
   },
 ];
+
+// No student numbers, no price (CLAUDE.md §5).
+export const synaply = {
+  meta: 'Web app · software · 2026 → now',
+  sub: 'AI-powered language-learning platform · Founder · project lead',
+  facts: ['<b>2 pilots</b> · adult education school · 2026', 'PRD · <b>95-entry</b> decision log', '<b>founder</b>: discovery, scope, stakeholders'],
+  // How the project went; `decision` is the accent sentence at the end of a step
+  steps: [
+    { k: 'Start', head: 'I knew the pain as a student.', text: 'I’d studied at this adult education school years earlier and used its platforms — none explained mistakes in your own language. Pitched the school’s head; two classes for a pilot the next day.' },
+    { k: 'Pilot 1 · spring', head: 'Students loved it — the teacher was left out.', text: 'Everyone studied their own topics; nothing followed the plan.', decision: '→ Rebuilt around the teacher.' },
+    { k: 'Rebuild · summer', head: 'A teacher loop, shipped by September.', text: 'The teacher creates a lesson, assigns it to the class and sees each student: weak spots, pace, who is stuck.' },
+    { k: 'Pilot 2 · Sep – Dec', head: 'Schools adopt what fits the teacher’s day.', text: 'Students’ enthusiasm wasn’t the deciding factor — teacher workflow was. The ask: one source with ready lessons for the official curriculum, not another tool.' },
+    { k: 'Decision', head: 'A full course is a content project, not a feature.', text: 'Too big to fund solo.', decision: '→ School version paused. Synaply is now a personal project; my focus is a full-time PM role in a software team.', call: true },
+  ] as { k: string; head: string; text: string; decision?: string; call?: boolean }[],
+  cycle: ['The whole cycle, hands-on.', 'Requirements → API design → release → pilot → fixes, all run myself. I don’t need to write code in a PM role, but I know how software is built, tested and shipped, and I speak the team’s language.'],
+  tags: ['stakeholders', 'scope', 'prioritisation'],
+  url: links.synaply,
+};
+
+// ── Filmography ─────────────────────────────────────────────────────
 
 export interface Film {
   title: string;
@@ -336,6 +352,9 @@ export interface Film {
   badge?: string; // small label on the poster
   highlight?: { title: string; text: string }; // big card above the grid
   earlier?: boolean; // not in the grid, listed in the “Earlier” line
+  posterPos?: string; // object-position: which edge of the poster stays in frame
+  posterAlt?: string; // when the picture is not a poster
+  noDrift?: boolean; // text at the very edge of the poster: no scroll drift, it would cut the text
   poster?: ImageMetadata; // no poster → placeholder frame
 }
 
@@ -353,13 +372,14 @@ export const films: Film[] = [
     year: 2020,
     short: 'VFX & finishing lead',
     role: `${PM} · VFX producer · DI producer · ${OE}`,
-    badge: 'Golden Dzyga nominee',
-    highlight: { title: 'Golden Dzyga nomination', text: 'Best Visual Effects · <em>Toloka</em> · 2021' },
+    note: 'nominated 2021',
+    badge: 'Best VFX nominee',
+    highlight: { title: 'Personally nominated for Best Visual Effects', text: 'Ukrainian Film Academy · <em>Toloka</em> 2020 · nominated 2021' },
     poster: pToloka,
   },
-  { title: 'Eastman', year: 2019, short: 'Editor · VFX & finishing', role: `${PM} · VFX producer · ${OE} · film editor`, poster: pEastman },
-  { title: 'Anton', year: 2019, short: 'VFX & finishing lead', role: `${PM} · VFX producer · DI producer · ${OE}`, poster: pAnton },
-  { title: 'Taras. Homecoming', year: 2019, short: 'VFX & finishing lead', role: `${PM} · VFX producer · ${OE}`, poster: pTaras },
+  { title: 'Eastman', year: 2019, short: 'Editor · VFX & finishing', role: `${PM} · VFX producer · ${OE} · film editor`, poster: pEastman, noDrift: true },
+  { title: 'Anton', year: 2019, short: 'VFX & finishing lead', role: `${PM} · VFX producer · DI producer · ${OE}`, poster: pAnton, posterPos: '50% 0', noDrift: true },
+  { title: 'Taras. Homecoming', year: 2019, short: 'VFX & finishing lead', role: `${PM} · VFX producer · ${OE}`, poster: pTaras, posterPos: '50% 0', noDrift: true },
   { title: '11 Children from Morshyn', year: 2018, short: 'VFX & finishing lead', role: `${PM} · VFX producer · ${OE}`, poster: pMorshyn },
   {
     title: '#Selfieparty',
@@ -367,7 +387,9 @@ export const films: Film[] = [
     short: 'Editor · VFX & finishing',
     note: 'freelance',
     role: `${PM} · VFX producer · DI producer · ${OE} · film editor`,
-    poster: pSelfieparty,
+    poster: gSelfieOperator, // a frame from the set: the poster itself looks odd to recruiters (Stanislav, 2026-12-11)
+    posterAlt: '#Selfieparty, on set',
+    posterPos: '74% 50%',
   },
   { title: 'Lost City', year: 2015, short: 'Editor · finishing', role: 'DI supervisor · online editor and DI conform · film editor', poster: pLostCity },
   {
@@ -405,21 +427,6 @@ export const clips: Clip16x9[] = [
   { name: 'USAID', type: 'AD', still: sUsaid, url: 'https://drive.google.com/file/d/1yviIXGZdQLwThH_16JSF26z2G0_S5gW8/view' },
   { name: 'Chipster’s', title: 'Club Rules', type: 'AD', still: sChipsters, url: 'https://www.youtube.com/watch?v=zDx5uIRKD2E' },
 ];
-
-export const synaply = {
-  meta: 'Software · 2026 → now · Founder · project lead',
-  status: 'Second pilot running',
-  tagline: 'AI-powered language-learning platform for schools',
-  stages: [['Spring 2026', 'Pitch → pilot 1'], ['Summer 2026', 'Rebuild from feedback'], ['Sep 2026', 'Pilot 2, running']],
-  paragraphs: [
-    'I ran Synaply as a project from the first conversation to a working service. I pitched it to a school principal and the next day had two classes for a pilot. After that spring pilot I rebuilt the product over the summer based on what teachers and students told me. A second pilot with the new version has been running since September 2026, with feedback after every session and fixes shipped right away.',
-    'Students get AI feedback in their own native language; teachers get classes, assignments and reports.',
-  ],
-  howIRanIt:
-    'Built solo: a PRD, a backlog with definitions of done and a decision log, then design and development with AI coding agents. The code is private; I’m happy to walk through it on request.',
-  stack: ['PRD', 'Pilots', 'AI coding agents'],
-  url: links.synaply,
-};
 
 // ── Life ────────────────────────────────────────────────────────────
 
@@ -482,19 +489,8 @@ export const photos = {
   featured: { img: gFilmotechnic, alt: 'Stanislav Tolmachov', pos: '68% 50%' },
   inEdit: { img: gVKadri, alt: 'At the editing monitor', pos: '92% 60%' },
   storyKinotur: { img: gStoryKinotur, alt: 'Stanislav Tolmachov at a finishing workstation at Kinotur', caption: 'Finishing at Kinotur, Kyiv', pos: '50% 50%' },
-  storySet: { img: gStorySet, alt: 'Stanislav Tolmachov on a film set, next to a table with a monitor and a laptop', caption: 'On set, playback, sound studio', pos: '55% 50%' },
-  // Small working shots under storySet in the studio chapter.
-  storyStrip: [
-    { img: gDovbush, alt: 'With a laptop at the playback table, crew around', pos: '50% 50%' },
-    { img: gPostmodern, alt: 'With colleagues in a sound studio', pos: '50% 50%' },
-    { img: gLuxFm, alt: 'Working on a laptop on set, two people watching the screen', pos: '45% 50%' },
-  ],
+  storySet: { img: gStorySet, alt: 'Stanislav Tolmachov on a film set, next to a table with a monitor and a laptop', caption: 'On set as post-production supervisor', pos: '55% 50%' },
   storyNorway: { img: hSnowmobile, alt: 'On a snowmobile by a fjord', caption: 'Northern Norway, 2024', pos: '50% 50%' },
   // Screen from the Synaply v2 design (demo data); the Ukrainian page has its own version.
   storySynaply: { img: synaplyFeedback, alt: 'Synaply screen: a sentence in Norwegian with a word order mistake, explained in English', caption: 'Synaply, new design: mistakes explained in the student’s own language' },
 };
-
-// Home poster strip: the best-known titles, newest PM work first after the two headliners.
-export const homePosters = ['Winter on Fire: Ukraine’s Fight for Freedom', 'Toloka', 'Anton', 'Eastman', 'Egregor', 'Umbrella Sky', 'Let It Snow', 'Taras. Homecoming']
-  .map((t) => films.find((f) => f.title === t))
-  .filter((f): f is Film & { poster: ImageMetadata } => Boolean(f?.poster));

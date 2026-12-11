@@ -6,14 +6,15 @@ import SynaplyLogo from '../components/SynaplyLogo.astro';
 import { content } from '../data/content';
 import { ui as t } from '../i18n/ui';
 
-const { path, storyPageLead, storyLead, storyRoute, story, photos, descriptions } = content;
-// Chapters take their dates and titles from path; paragraphs are indexes into story.paragraphs.
-const chapters = [
-  { paragraphs: [0], photo: photos.storyKinotur },
-  { paragraphs: [1, 2], photo: photos.storySet, strip: photos.storyStrip },
-  { paragraphs: [3], photo: photos.storyNorway },
-  { paragraphs: [4, 5], screen: photos.storySynaply },
-].map((c, i) => ({ ...c, ...path[i], text: c.paragraphs.map((n) => story.paragraphs[n]) }));
+const { storyPageLead, storyLead, storyRoute, storyClosing, storyAvailability, photos, descriptions, person, links } = content;
+// Photo chapters alternate: text on the left, text on the right. A chapter without a picture is text only.
+let n = 0;
+const chapters = content.chapters.map((c) => ({
+  ...c,
+  photo: c.photo && photos[c.photo],
+  screen: c.screen && photos[c.screen],
+  flip: !!c.photo && n++ % 2 === 1,
+}));
 ---
 <Base title={t.nav.story} description={descriptions.story}>
   <div class="progress" aria-hidden="true"></div>
@@ -39,23 +40,23 @@ const chapters = [
   </section>
 
   <div class="mt-[clamp(40px,5vw,72px)] flex flex-col gap-[clamp(48px,6vw,88px)]">
-    {chapters.map((c, i) => (
+    {chapters.map((c) => (
       <section
         data-rv={c.screen ? '' : undefined}
-        aria-labelledby={`ch-${i + 1}`}
+        aria-labelledby={c.id}
         class:list={[
           'grid items-center gap-x-[clamp(28px,4vw,64px)] gap-y-7',
           c.screen
             ? 'rounded-[28px] bg-blue-soft p-[clamp(24px,4vw,56px)] lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]'
-            : i % 2 ? 'lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]' : 'lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]',
+            : c.photo && (c.flip ? 'lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]' : 'lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]'),
         ]}
       >
-        <div data-rv class:list={['flex min-w-0 flex-col gap-5', i % 2 === 1 && c.photo && 'lg:order-2']}>
+        <div data-rv class:list={['flex min-w-0 flex-col gap-5', c.flip && 'lg:order-2']}>
           <div class="flex flex-col gap-2.5">
-            <span class:list={['meta', c.current && 'font-medium text-accent-ink', c.screen && 'text-blue-ink-2']}>{c.when}</span>
-            <h2 id={`ch-${i + 1}`} class="m-0 font-display font-semibold leading-[1.1] tracking-[-0.03em]" style="font-size: clamp(28px, 3vw, 40px)">{c.screen ? <SynaplyLogo /> : c.title}</h2>
+            <span class:list={['meta', c.key && 'font-medium text-accent-ink', c.screen && 'text-blue-ink-2']}>{c.when}</span>
+            <h2 id={c.id} class="m-0 font-display font-semibold leading-[1.1] tracking-[-0.03em]" style="font-size: clamp(28px, 3vw, 40px)">{c.screen ? <SynaplyLogo /> : c.title}</h2>
           </div>
-          <div class="story flex min-w-0 flex-col gap-[18px]">
+          <div class:list={['story flex min-w-0 flex-col gap-[18px]', !c.photo && !c.screen && 'max-w-[760px]']}>
             {c.text.map((p) => <p set:html={p} />)}
           </div>
         </div>
@@ -63,14 +64,6 @@ const chapters = [
           <figure data-rv class="m-0 flex min-w-0 flex-col gap-3">
             <span class="photo rounded-[28px]"><Image src={c.photo.img} alt={c.photo.alt} width={1300} widths={[400, 700, 1000, 1300]} sizes="(min-width: 1024px) 620px, 92vw"
                    format="webp" quality={78} class="aspect-[3/2] w-full object-cover" style={`object-position: ${c.photo.pos}`} /></span>
-            {c.strip && (
-              <div class="grid grid-cols-3 gap-3">
-                {c.strip.map((ph) => (
-                  <span class="photo rounded-[16px]"><Image src={ph.img} alt={ph.alt} width={640} widths={[200, 400, 640]} sizes="(min-width: 1024px) 200px, 30vw"
-                         format="webp" quality={78} class="aspect-[4/3] w-full object-cover" style={`object-position: ${ph.pos}`} /></span>
-                ))}
-              </div>
-            )}
             <figcaption class="meta">{c.photo.caption}</figcaption>
           </figure>
         )}
@@ -84,6 +77,19 @@ const chapters = [
       </section>
     ))}
   </div>
+
+  <!-- Closing: the conclusion of the page stands on its own, outside the Synaply card -->
+  <section class="sec" aria-labelledby="whats-next">
+    <div data-rv class="sec-head mb-6">
+      <h2 id="whats-next" class="h2-sm">{t.whatsNext}</h2>
+    </div>
+    <p data-rv class="m-0 max-w-[980px] font-display font-semibold leading-[1.2] tracking-[-0.025em] text-balance" style="font-size: clamp(24px, 2.8vw, 38px)">{storyClosing}</p>
+    <p data-rv class="meta m-0 mt-6">{storyAvailability}</p>
+    <div data-rv class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+      <a href={`mailto:${person.email}`} class="link-u">{t.getInTouch}&nbsp;<span aria-hidden="true">→</span></a>
+      <a href={links.cv} target="_blank" rel="noopener" class="link-u" hreflang="en" type="application/pdf" title={t.cvHint}>{t.downloadCv}&nbsp;<span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -138,4 +144,7 @@ const chapters = [
   @keyframes line-y { from { scale: 1 0; } }
 
   .story > p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--color-ink-2); }
+  .story :global(a) { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .story :global(a:hover) { color: var(--color-accent); }
+  .story :global(.key) { display: block; padding-left: 18px; border-left: 2px solid var(--color-ink); font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: var(--color-ink); }
 </style>

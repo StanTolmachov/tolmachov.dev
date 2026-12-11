@@ -1,17 +1,23 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Gantt from '../components/Gantt.astro';
+import SynaplyLogo from '../components/SynaplyLogo.astro';
 import Skills from '../components/Skills.astro';
 import { content } from '../data/content';
 import { ui as t } from '../i18n/ui';
 import portrait from '../assets/avatar/stanislav-tolmachov-v2.png';
 
-const { person, links, heroValue, availability, numbers, projects, references, gantt, milestones, homePosters, photos, descriptions } = content;
-// projects order (site.ts): 0 producer’s side · 1 rescue · 2 VFX budget · 3 finishing · 4 remote
-const rescue = projects[1];
-const vfxBudget = projects[2];
-const remote = projects[4];
+const { person, links, heroValue, heroEntry, heroRoles, availability, numbers, milestones, projects, studio, synaply, testimonials, films, tvSeries, clips, descriptions } = content;
+const byId = (id: string) => projects.find((p) => p.id === id)!;
+const rescue = byId('case-2');
+const vfxBudget = byId('featured');
+const remote = byId('case-5');
+// Unapproved quotes never reach the built site: they show in `astro dev` only, with a draft label.
+const quotes = testimonials.filter((q) => q.approved || import.meta.env.DEV);
+const gridFilms = films.filter((f) => !f.earlier);
+const pm = t.pmOnFilms(films.filter((f) => f.pm).length, gridFilms.length);
+const earlierFilms = films.filter((f) => f.earlier);
+const highlights = films.filter((f) => f.highlight).sort((a, b) => Number(!!b.pm) - Number(!!a.pm)); // the film I managed first
 ---
 <Base title="Home" description={descriptions.home}>
 
@@ -22,17 +28,20 @@ const remote = projects[4];
         <span aria-hidden="true" class="size-2 flex-none rounded-full bg-green"></span>{availability}
       </p>
       <h1 id="hero-title" class="m-0 font-display font-semibold" style="font-size: clamp(56px, 8.6vw, 128px); line-height: 0.95; letter-spacing: -0.035em">
-        <span class="mb-[18px] block font-semibold tracking-[-0.02em]" style="font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1">{person.name}</span>
-        {t.projectManager[0]}<br />{t.projectManager[1]}<span class="dot">.</span>
+        <span class="vh">{person.name}, </span>{t.projectManager[0]}<br />{t.projectManager[1]}<span class="dot">.</span>
       </h1>
       <p class="m-0 -mt-2 font-display font-semibold tracking-[-0.02em] leading-[1.2] text-pretty" style="font-size: clamp(22px, 2.2vw, 30px)">{heroValue}</p>
+      <div class="hero-entry">
+        <p>{heroEntry}</p>
+        <p class="hero-roles">{heroRoles}</p>
+      </div>
       <div class="flex flex-wrap gap-3">
-        <a href="/work/" class="btn btn-accent">{t.seeProjects}
+        <a href="#projects" class="btn btn-primary">{t.seeProjects}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         <a href={links.linkedin} class="btn btn-outline" rel="me noopener" target="_blank">LinkedIn&nbsp;<span aria-hidden="true">↗</span></a>
-        <a href={links.cv} class="btn btn-outline" download hreflang="en" type="application/pdf" title={t.cvHint}>{t.downloadCv}&nbsp;<span aria-hidden="true">↓</span></a>
-        <a href={`mailto:${person.email}`} class="btn px-3 underline underline-offset-4 hover:text-accent">{person.email}</a>
+        <a href={links.cv} class="btn btn-outline" target="_blank" rel="noopener" hreflang="en" type="application/pdf" title={t.cvHint}>{t.downloadCv}&nbsp;<span aria-hidden="true">↓</span></a>
       </div>
+      <p class="hero-mail">{t.orWriteTo} <a href={`mailto:${person.email}`}>{person.email}</a></p>
     </div>
     <figure class="hero-img relative m-0 min-w-0 max-w-[460px] flex-[1_1_340px] self-center">
       <span class="photo photo-cool rounded-[28px]"><Image src={portrait} alt={t.portraitAlt} width={920} widths={[400, 600, 920]} sizes="(min-width: 1060px) 460px, 92vw"
@@ -48,7 +57,7 @@ const remote = projects[4];
   <section data-rv class="grid gap-px overflow-hidden rounded-[24px] border border-line-2 bg-line-2 grid-cols-[repeat(auto-fit,minmax(min(150px,100%),1fr))]" aria-label={t.inNumbers}>
     {numbers.map((n) => (
       <div class="bg-white p-[clamp(20px,2.4vw,28px)]">
-        <p data-count class="metric m-0" style="font-size: clamp(40px, 4.4vw, 56px)">{n.value}</p>
+        <p data-count={n.count ? '' : undefined} class="metric m-0" style="font-size: clamp(40px, 4.4vw, 56px)">{n.value}</p>
         <p class="m-0 mt-2.5 text-[15px] text-muted">{n.label}</p>
       </div>
     ))}
@@ -58,10 +67,10 @@ const remote = projects[4];
   <section class="sec" aria-labelledby="deliver">
     <div data-rv class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <h2 id="deliver" class="h2">{t.howIDeliver}</h2>
-      <a href="/work/#projects" class="link-u">{t.allProjects}</a>
+      <a href="#projects" class="link-u">{t.allProjects}</a>
     </div>
     <div class="deliver grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))]">
-      <a href="/work/#case-2" data-rv class="card card-dark on-dark col-span-full flex min-h-[340px] flex-col justify-between gap-10 p-[clamp(28px,4vw,52px)]">
+      <a href="#case-2" data-rv class="card card-dark on-dark col-span-full flex min-h-[340px] flex-col justify-between gap-10 p-[clamp(28px,4vw,52px)]">
         <span class="eyebrow">{t.rescueEyebrow}</span>
         <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
         <div class="flex min-w-0 max-w-[600px] flex-[1_1_320px] flex-col gap-3.5">
@@ -76,85 +85,219 @@ const remote = projects[4];
         </div>
       </a>
 
-      <a href="/work/#featured" data-rv class="card on-dark on-accent flex min-h-[340px] flex-col justify-between gap-8 bg-accent p-8 text-white">
-        <span class="eyebrow text-white">{t.budgetEyebrow}</span>
-        <div class="flex flex-col gap-3">
-          <p class="m-0 font-display text-[88px] font-semibold leading-[0.9] tracking-[-0.05em]">½</p>
-          <h3 class="m-0 font-display text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">{t.budgetTitle}</h3>
-          <p class="m-0 text-[15px] leading-normal">{vfxBudget.summary}</p>
-          <div class="tags">{vfxBudget.tags.slice(0, 2).map((t) => <span class="tag">{t}</span>)}</div>
-        </div>
-      </a>
-
-      <a href="/work/#case-5" data-rv class="card card-white flex min-h-[300px] flex-col justify-between gap-8 p-8 hover:text-ink">
-        <span class="eyebrow">{t.processEyebrow}</span>
-        <div class="flex flex-col gap-3">
-          <p data-count class="metric m-0 text-[72px] leading-[0.9] tracking-[-0.05em]">−71%</p>
-          <h3 class="m-0 font-display text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">{remote.title}</h3>
-          <p class="m-0 text-[15px] leading-normal text-muted">{t.processText}</p>
-          <div class="tags">{remote.tags.map((t) => <span class="tag">{t}</span>)}</div>
-        </div>
-      </a>
-
-      <a href="/work/#software" data-rv class="product card flex min-h-[300px] flex-col gap-5 bg-blue-soft p-8 hover:text-ink">
-        <span class="eyebrow text-blue-ink-2">{t.productEyebrow}</span>
+      <a href="#software" data-rv class="product card on-dark on-accent flex min-h-[300px] flex-col gap-5 bg-accent p-8 text-white">
+        <span class="eyebrow text-white">{t.productEyebrow}</span>
         <div class="flex flex-1 flex-col gap-3">
           <h3 class="m-0 font-display text-[30px] font-semibold leading-[1.05] tracking-[-0.025em]">{t.productTitle}</h3>
-          <p class="m-0 text-[15px] leading-normal text-blue-ink">{t.productText}</p>
+          <p class="m-0 text-[15px] leading-normal">{t.productText}</p>
           <div class="tags mt-auto">{t.productTags.map((t) => <span class="tag">{t}</span>)}</div>
         </div>
       </a>
 
-      <a href="/work/#films" data-rv class="card relative col-span-full flex min-h-[460px] flex-col justify-end overflow-hidden text-white">
-        <span class="photo absolute inset-0"><Image src={photos.inEdit.img} alt={photos.inEdit.alt} width={1280} widths={[640, 960, 1280]} sizes="(min-width: 1280px) 1184px, 100vw"
-               format="webp" quality={76} class="absolute inset-0 h-full w-full object-cover" style={`object-position: ${photos.inEdit.pos}`} /></span>
-        <div class="relative bg-linear-to-t from-black/80 to-transparent p-7">
-          <span class="eyebrow text-white">{t.creditsEyebrow}</span>
-          <h3 class="mt-2 mb-1.5 font-display text-[28px] font-semibold tracking-[-0.02em]">{t.creditsTitle}</h3>
-          <p class="m-0 text-[15px] leading-normal" set:html={t.creditsText} />
+      <a href="#featured" data-rv class="card card-white flex min-h-[300px] flex-col justify-between gap-8 p-8 hover:text-ink">
+        <span class="eyebrow">{t.budgetEyebrow}</span>
+        <div class="flex flex-col gap-3">
+          <p class="metric m-0 text-[72px] leading-[0.9] tracking-[-0.05em]">½</p>
+          <h3 class="m-0 font-display text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">{t.budgetTitle}</h3>
+          <p class="m-0 text-[15px] leading-normal text-muted">{t.budgetText}</p>
+          <div class="tags">{vfxBudget.tags.slice(0, 2).map((t) => <span class="tag">{t}</span>)}</div>
+        </div>
+      </a>
+
+      <a href="#case-5" data-rv class="card card-white flex min-h-[300px] flex-col justify-between gap-8 p-8 hover:text-ink">
+        <span class="eyebrow">{t.processEyebrow}</span>
+        <div class="flex flex-col gap-3">
+          <p data-count class="metric m-0 text-[72px] leading-[0.9] tracking-[-0.05em]">−71%</p>
+          <h3 class="m-0 font-display text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">{t.processTitle}</h3>
+          <p class="m-0 text-[15px] leading-normal text-muted">{t.processText}</p>
+          <div class="tags">{remote.tags.map((t) => <span class="tag">{t}</span>)}</div>
         </div>
       </a>
     </div>
-  </section>
-
-  <!-- References (no quotes until there is a real one with consent) -->
-  <section data-rv class="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[28px] border border-line bg-white px-8 py-7" aria-label={t.references}>
-    <p class="m-0 max-w-[720px] font-display font-medium leading-[1.3] tracking-[-0.015em]" style="font-size: clamp(20px, 1.8vw, 24px)">{references}</p>
-    <a href={`mailto:${person.email}?subject=References`} class="btn btn-outline btn-sm">{t.askReferences}</a>
   </section>
 
   <!-- Timeline -->
   <section id="timeline" class="sec scroll-mt-6" aria-labelledby="tl">
     <div data-rv class="sec-head">
       <h2 id="tl" class="h2">{t.timeline}</h2>
-      <span class="note">{t.gantt.range}</span>
+      <span class="note">{t.timelineRange}</span>
     </div>
-    <Gantt rows={gantt} milestones={milestones} label={t.timeline} {...t.gantt} />
+    <ol class="dmiles">
+      {milestones.map((m) => <li><span class="k">{m.when}</span><b>{m.title}</b><p set:html={m.text} /></li>)}
+    </ol>
     <a href="/story/" class="link-u mt-8 inline-block">{t.readStory}</a>
   </section>
 
   <Skills />
 
-  <!-- Posters -->
-  <section class="mt-[clamp(36px,4.5vw,60px)]" aria-labelledby="films-h">
-    <div data-rv class="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <h2 id="films-h" class="m-0 font-display font-semibold tracking-[-0.03em]" style="font-size: clamp(28px, 3vw, 40px)">{t.filmsDelivered}</h2>
-      <p class="meta m-0">{t.mastersFor}</p>
+  <!-- Projects: Synaply, then the studio and its four cases -->
+  <section id="projects" class="sec scroll-mt-6" aria-labelledby="proj">
+    <div data-rv class="sec-head mb-6">
+      <h2 id="proj" class="h2-sm trim-top">{t.projects}</h2>
+      <span class="note">{t.casesCount(projects.length + 1)}</span>
     </div>
-    <ul class="m-0 grid list-none gap-3 p-0 grid-cols-[repeat(auto-fill,minmax(128px,1fr))]">
-      {homePosters.map((f) => (
-        <li data-rv>
-          <a href="/work/#films" class="lift block">
-            <span class="frame rounded-[14px]"><Image src={f.poster} alt={`${f.title}, ${t.poster}`} width={320} widths={[160, 320]} sizes="160px" format="webp" quality={76}
-                   class="drift aspect-[7/10] w-full object-cover" /></span>
-          </a>
+
+    <article id="software" data-rv class="case card dblue flex min-w-0 scroll-mt-6 flex-col gap-6 bg-blue-soft p-[clamp(24px,3.2vw,40px)]">
+      <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+        <div class="flex min-w-0 flex-col gap-2">
+          <span class="eyebrow text-blue-ink-2">{synaply.meta}</span>
+          <h3 class="m-0 font-display font-semibold leading-[1] tracking-[-0.04em]" style="font-size: clamp(30px, 3vw, 40px)"><SynaplyLogo /></h3>
+          <p class="m-0 text-[15px] font-medium text-blue-ink">{synaply.sub}</p>
+        </div>
+        <div class="dfacts">{synaply.facts.map((f) => <span class="dfact" set:html={f} />)}</div>
+      </div>
+      <ol class="dsteps" aria-label={t.howItWent}>
+        {synaply.steps.map((s) => (
+          <li class:list={[s.call && 'dcall']}>
+            <span class="dstep-k">{s.k}</span>
+            <p><b>{s.head}</b>{s.text}{s.decision && <Fragment> <span class="ddec">{s.decision}</span></Fragment>}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="dcycle"><b>{synaply.cycle[0]}</b> {synaply.cycle[1]}</p>
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div class="tags">{synaply.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+        <a href={synaply.url} class="link-u text-[15px] text-blue-ink" rel="noopener" target="_blank">synaply.me&nbsp;<span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <div id="studio" data-rv class="case card card-white mt-[clamp(36px,4.5vw,60px)] mb-4 grid scroll-mt-6 gap-x-[clamp(28px,4vw,56px)] gap-y-6 p-[clamp(24px,3.2vw,40px)] lg:grid-cols-[minmax(0,6fr)_minmax(0,4fr)]">
+      <div class="flex min-w-0 flex-col gap-2">
+        <span class="eyebrow">{studio.meta}</span>
+        <h3 class="m-0 font-display font-semibold leading-[1.15] tracking-[-0.025em]" style="font-size: clamp(21px, 2.1vw, 27px)">{studio.title}</h3>
+        <p class="m-0 mt-1 text-[15px] leading-[1.55] text-ink-3">{studio.text}</p>
+      </div>
+      <ul class="dstats">
+        {studio.stats.map(([n, label]) => (
+          <li><strong class="metric block whitespace-nowrap text-[24px]">{n}</strong><span class="mt-1 block text-[13px] leading-[1.3] text-muted">{label}</span></li>
+        ))}
+      </ul>
+      <p class="m-0 border-t border-line pt-4 text-[15px] font-semibold leading-[1.4] lg:col-span-2">{t.studioRole}</p>
+    </div>
+
+    <ol class="dcasegrid m-0 list-none p-0" aria-label={t.studioCases}>
+      {projects.map((c) => (
+        <li id={c.id} data-rv class:list={['case card card-white flex scroll-mt-6 flex-col gap-5 p-[clamp(24px,3.2vw,40px)]', c.featured && 'key']}>
+          <div class="flex min-w-0 flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <span class:list={['eyebrow', c.featured && 'text-accent-ink']}>{c.featured && `${t.featured} · `}{c.meta}</span>
+              <h3 class="m-0 font-display font-semibold leading-[1.1] tracking-[-0.025em]" style="font-size: clamp(24px, 2.4vw, 32px)">{c.title}</h3>
+              {c.role && <p class="m-0 text-[15px] text-muted">{c.role}</p>}
+            </div>
+            <p class="dtake" set:html={c.take} />
+            <details class="dmore" open={c.featured}>
+              <summary><span class="s-closed">{t.openCase}</span><span class="s-open">{t.hideCase}</span></summary>
+              <dl class="m-0 grid">
+                <div><dt class="eyebrow">{t.context}</dt><dd class="m-0 mt-1.5 text-[15px] leading-[1.55] text-ink-3">{c.context}</dd></div>
+                <div><dt class="eyebrow">{t.whatIDid}</dt><dd class="m-0 mt-1.5 text-[15px] leading-[1.55] text-ink-3">{c.did}</dd></div>
+                <div><dt class="eyebrow">{t.result}</dt><dd class="m-0 mt-1.5 text-[15px] font-semibold leading-[1.5]">{c.result}</dd></div>
+              </dl>
+            </details>
+            <div class="tags">{c.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Reviews: only approved quotes are built; see site.ts -->
+  {quotes.length > 0 && (
+    <section class="sec" aria-labelledby="say">
+      <h2 id="say" data-rv class="h2 mb-8">{t.clientsSay}</h2>
+      <!-- Subgrid: label, lead, text and signature line up across the three cards -->
+      <ul class="quotes m-0 grid list-none gap-x-4 p-0">
+        {quotes.map((q) => (
+          <li data-rv class="card card-white row-span-4 mb-4 grid grid-rows-subgrid gap-y-0 p-8">
+            <div class="flex flex-wrap items-center gap-2 pb-6">
+              <span class="eyebrow">{q.who}</span>
+              {!q.approved && <span class="rounded-full bg-yellow-soft px-3 py-1 font-mono text-[11px]">{t.draft}</span>}
+            </div>
+            <p class="m-0 pb-4 font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.02em]">“{q.lead}”</p>
+            <p class="m-0 pb-7 text-[15px] leading-[1.6] text-ink-3">“{q.quote}”</p>
+            <p class="m-0 border-t border-line-2 pt-5"><strong class="block font-display text-[18px] font-semibold tracking-[-0.01em]"><a href={q.url} target="_blank" rel="noopener" class="who">{q.name}<span aria-hidden="true" class="ml-1 text-[14px] text-muted-2">↗</span></a></strong><span class="meta block">{q.title}</span>{q.source && <span class="mt-1 block text-[12px] leading-[1.4] text-muted-2">{q.source}</span>}</p>
+          </li>
+        ))}
+      </ul>
+      <p data-rv class="m-0 mt-2 px-2 text-[15px] text-ink-3">{t.moreReferences} <a href={`mailto:${person.email}?subject=References`} class="font-semibold text-ink underline underline-offset-4 hover:text-accent">{person.email}</a></p>
+    </section>
+  )}
+
+  <!-- Filmography: feature films, then music videos & commercials -->
+  <section id="films" class="sec scroll-mt-6" aria-labelledby="films-h">
+    <div data-rv class="sec-head">
+      <h2 id="films-h" class="h2-sm">{t.films}</h2>
+    </div>
+    <p data-rv class="m-0 pt-6 text-[20px] leading-[1.15] tracking-[-0.01em] sm:text-[23px]"><span class="mr-1 text-[34px] font-semibold tracking-[-0.03em] text-accent sm:text-[40px]">{pm.role}</span> <span class="whitespace-nowrap">{pm.rest}</span></p>
+    <p data-rv class="m-0 mt-3 max-w-[760px] text-[16px] leading-[1.5] text-ink-3">{t.mastersFor}</p>
+    <ul class="m-0 mt-6 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
+      {highlights.map((f) => (
+        <li data-rv class="card card-white flex items-center gap-5 rounded-[24px] p-5">
+          {f.poster && <Image src={f.poster} alt="" width={180} format="webp" quality={76} class="aspect-[7/10] w-[84px] shrink-0 rounded-[10px] object-cover" />}
+          <div class="min-w-0">
+            <p class="m-0 font-display text-[20px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[24px]">{f.highlight!.title}</p>
+            <p class="m-0 mt-2 text-[15px] leading-[1.45] text-ink-3" set:html={f.highlight!.text} />
+          </div>
         </li>
       ))}
     </ul>
+    <!-- 12 films: 2, 3, 4 or 6 columns keep every row full. Subgrid lines up titles, years and roles across a row. -->
+    <ul class="m-0 grid list-none grid-cols-2 gap-x-3.5 p-0 pt-7 sm:grid-cols-3 md:grid-cols-4 min-[74rem]:grid-cols-6">
+      {gridFilms.map((f) => (
+        <li data-rv class="row-span-4 grid grid-rows-subgrid pb-6">
+          <div class="relative mb-2.5">
+            {f.poster ? (
+              <span class="frame rounded-[12px]"><Image src={f.poster} alt={f.posterAlt ?? `${f.title}, ${t.poster}`} width={400} widths={[200, 400]} sizes="(min-width: 640px) 200px, 45vw" format="webp" quality={76}
+                     class:list={[!f.noDrift && 'drift', 'aspect-[7/10] w-full object-cover']} style={f.posterPos && `object-position: ${f.posterPos}`} /></span>
+            ) : (
+              <div class="flex aspect-[7/10] w-full items-end rounded-[12px] bg-[#e8e8e4] p-4 font-display text-[17px] font-semibold tracking-[-0.02em] text-muted-2" aria-hidden="true">{f.title}</div>
+            )}
+            {f.badge && <span class="absolute left-2 top-2 rounded-full bg-accent-soft px-[9px] py-1 text-[11px] font-semibold text-accent-ink">{f.badge}</span>}
+          </div>
+          <h3 class="m-0 font-display text-[15px] font-semibold leading-[1.2] tracking-[-0.02em] text-balance">{f.title.split(':')[0]}</h3>
+          <span class="meta mt-1">{f.year}{f.note && ` · ${f.note}`}</span>
+          <p class="m-0 mt-1 text-[12px] leading-[1.4] text-muted" title={f.pm ? `${t.pmRole} · ${f.rest}` : f.rest}>{f.pm && <strong class="font-semibold text-accent-ink">PM · </strong>}{f.short}</p>
+        </li>
+      ))}
+    </ul>
+    <p data-rv class="m-0 mt-7 text-[15px] leading-[1.6] text-ink-3"><strong>{t.tvSeries}</strong> {tvSeries.title} · {tvSeries.years} · {tvSeries.role.toLowerCase()}<br />
+      <strong>{t.earlier}</strong> {earlierFilms.map((f) => `${f.title} (${f.rest.toLowerCase()})`).join(' · ')} · {earlierFilms[0].year}<br />
+      <a href={links.imdb} class="link-u text-[15px]" rel="noopener" target="_blank">{t.imdbFull}</a></p>
+
+    <!-- Music videos & commercials: part of the filmography -->
+    <div id="clips" class="mt-[clamp(48px,6vw,80px)] scroll-mt-6" role="group" aria-labelledby="mv">
+    <h3 id="mv" data-rv class="m-0 font-display font-semibold tracking-[-0.03em]" style="font-size: clamp(24px, 2.4vw, 30px)">{t.clipsTitle}</h3>
+    <div data-rv class="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 pt-6">
+      <p class="m-0 max-w-[520px] flex-[1_1_300px] text-[17px] font-medium leading-[1.5]">{t.clipsRole}</p>
+      <p class="m-0 flex items-center gap-4">
+        <strong data-count class="metric text-[48px]">{t.commercialsCount}</strong>
+        <span class="max-w-[280px] text-[15px] leading-[1.45] text-ink-3">{t.commercialsNote}</span>
+      </p>
+    </div>
+    <ul class="m-0 grid list-none gap-x-4 gap-y-7 p-0 pt-6 grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))]">
+      {clips.map((c) => (
+        <li data-rv class="flex flex-col gap-2.5">
+          <Image src={c.still} alt={`${c.name}${c.title ? ' — ' + c.title : ''}, ${t.still}`} width={560} widths={[320, 560]} sizes="(min-width: 900px) 300px, 90vw"
+                 format="webp" quality={76} class="aspect-video w-full rounded-[16px] object-cover" style={c.pos && `object-position: ${c.pos}`} />
+          <div class="flex items-baseline justify-between gap-3">
+            <strong class="font-display text-[20px] font-semibold tracking-[-0.015em]">{c.name}{c.title && <span class="font-medium text-muted"> — {c.title}</span>}</strong>
+            <span class="meta flex-none whitespace-nowrap">{t.clipType[c.type]}</span>
+          </div>
+          {c.editor && <span class="self-start rounded-full bg-accent-soft px-[9px] py-1 text-[11px] font-semibold text-accent-ink">{t.plusEditor}</span>}
+          {c.url && <a href={c.url} class="link-u mt-auto self-start text-[14px]" rel="noopener" target="_blank" aria-label={`${t.watch.replace(' ↗', '')}: ${c.name}`}>{t.watch}</a>}
+        </li>
+      ))}
+    </ul>
+    </div>
   </section>
 </Base>
 
 <style>
+  .who { text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 4px; }
+  .who:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+  .quotes { grid-template-columns: 1fr; }
+  @media (min-width: 60rem) { .quotes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .case.key { border: 2px solid var(--color-accent); }
+  .case:target { outline: 2px solid var(--color-ink); outline-offset: 3px; }
   @media (max-width: 720px) {
     .hero-img { max-width: 280px; }
   }
