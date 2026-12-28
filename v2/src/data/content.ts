@@ -39,7 +39,7 @@ function build() {
     gallery: en.gallery,
     photos: en.photos,
     descriptions: {
-      home: 'Stanislav Tolmachov, project manager in Norway. 13 years in film post-production, now founder of Synaply. Open to project manager roles in software teams. Projects, filmography and what clients say.',
+      home: 'Stanislav Tolmachov, product & project manager in Norway. 13 years in film post-production, now founder of Synaply. Open to project manager roles in software teams. Projects, filmography and what clients say.',
       story: 'From editor to project manager in film, and now into tech: post-production in Kyiv, my own studio MOVIESTIME, then Norway and Synaply.',
       life: 'Outside work: karting, Formula 1, cycling, snowboarding, snowmobiles, jet skis, skydiving and hiking. Plus photographs from film sets and premieres.',
       notFound: 'This page does not exist.',

@@ -62,7 +62,7 @@ import gFilmotechnic from '../assets/gallery/filmotechnik.jpg';
 
 export const person = {
   name: 'Stanislav Tolmachov',
-  role: 'Project manager',
+  role: 'Product & project manager',
   location: 'Norway',
   email: 'stanislav@tolmachov.dev',
 };
@@ -83,7 +83,7 @@ export const socials = [
 
 // ── Home ────────────────────────────────────────────────────────────
 
-// Line under "Project manager." (mock-up approved by Stanislav, 2026-12-11).
+// Line under "Product & project manager." (mock-up approved by Stanislav, 2026-12-11).
 export const heroValue = 'For software teams.';
 
 export const availability = 'Available now · remote, Ukraine & EU teams (CET) · right to work in Norway';

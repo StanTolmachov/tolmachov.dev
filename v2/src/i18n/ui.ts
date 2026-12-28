@@ -20,7 +20,7 @@ export const ui = {
   downloadCv: 'Download CV',
   cvHint: 'PDF',
   // Home
-  projectManager: ['Project', 'manager'],
+  projectManager: ['Product &', 'project', 'manager'],
   seeProjects: 'See projects',
   orWriteTo: 'or write to',
   basedIn: 'Based in Norway',
